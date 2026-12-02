@@ -22,7 +22,7 @@
   <div class="app-body">
     <aside class="sidebar">
       <div class="panel-heading"><span>文档</span><span class="muted">SVG</span></div>
-      <button id="example-btn" class="example-card"><span class="file-icon" data-icon="map"></span><span><strong>Map.svg</strong><small>你的地图 · 原始示例</small></span><span data-icon="reload"></span></button>
+      <button id="example-btn" class="example-card"><span class="file-icon" data-icon="map"></span><span><strong>Map.svg</strong><small>项目地图 · 最新示例</small></span><span data-icon="reload"></span></button>
       <div class="sidebar-label">工作区 <span id="item-count">0 个对象</span></div>
       <div class="layer-toolbar"><span data-icon="layers"></span><strong>对象图层</strong><button id="up-btn" class="icon-button" title="上移一层" aria-label="上移一层"><span data-icon="up"></span></button><button id="down-btn" class="icon-button" title="下移一层" aria-label="下移一层"><span data-icon="down"></span></button></div>
       <div id="layers" class="layers" aria-label="对象图层"></div>
@@ -40,6 +40,8 @@
         <span class="context-spacer"></span>
         <button id="grid-btn" class="toggle active" title="显示网格 · G"><span data-icon="grid"></span><span>网格</span></button>
         <button id="snap-btn" class="toggle" title="吸附到网格 · Shift+G"><span data-icon="magnet"></span><span>吸附</span></button>
+        <button id="align-btn" class="toggle active" title="拖动时对齐对象边缘和中心 · Alt 暂时关闭" aria-label="自动对齐"><span data-icon="align"></span><span>对齐</span></button>
+        <button id="coordinates-btn" class="toggle active" title="鼠标移动时显示画布坐标" aria-label="显示鼠标坐标"><span data-icon="coordinates"></span><span>坐标</span></button>
       </div>
       <div class="workspace" id="workspace">
         <svg id="canvas" aria-label="SVG 编辑画布" tabindex="0" xmlns="http://www.w3.org/2000/svg">
@@ -70,6 +72,7 @@
         <div id="canvas-hint" class="canvas-hint"><span data-icon="partial"></span><span id="hint-text">悬停预览线段 · 点击选择 · Delete 删除</span><button id="dismiss-hint" aria-label="关闭提示">×</button></div>
         <div class="zoom-controls"><button id="zoom-out" title="缩小" aria-label="缩小">−</button><button id="zoom-value" title="恢复 100%">100%</button><button id="zoom-in" title="放大" aria-label="放大">+</button><span></span><button id="fit-btn" title="适合内容 · F" aria-label="适合内容"><span data-icon="fit"></span></button></div>
         <div id="dropzone" class="dropzone">释放以打开 SVG 或项目文件</div>
+        <div id="pointer-tooltip" class="pointer-tooltip" hidden aria-hidden="true"></div>
       </div>
       <footer class="statusbar"><span id="status">就绪</span><span id="pointer-position">X 0　Y 0</span><span id="save-status">本地自动保存</span></footer>
     </main>

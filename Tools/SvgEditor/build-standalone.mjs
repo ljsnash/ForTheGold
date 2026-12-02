@@ -7,7 +7,7 @@ const load = name => readFile(path.join(root, name), 'utf8');
 let html = await load('index.html');
 const css = await load('src/style.css');
 const source = await load('examples/Map.svg');
-const modules = await Promise.all(['src/geometry.js', 'src/svg-io.js', 'src/appearance.js', 'src/editor.js'].map(load));
+const modules = await Promise.all(['src/geometry.js', 'src/svg-io.js', 'src/appearance.js', 'src/alignment.js', 'src/editor.js'].map(load));
 let script = modules.map(code => code.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '')).join('\n\n');
 const embedded = JSON.stringify(source).replaceAll('<', '\\u003c');
 script = script.replace("await fetch('./examples/Map.svg')", '{ ok: true, text: async () => ' + embedded + ' }');

@@ -84,7 +84,7 @@ test('hidden, locked and fill-only objects do not participate in trimming', () =
   assert.equal(buildNetwork(objects).length, 1);
 });
 
-const source = await readFile(new URL('../examples/Map.svg', import.meta.url), 'utf8');
+const source = await readFile(new URL('./fixtures/Map-original.svg', import.meta.url), 'utf8');
 const mapItems = [...source.matchAll(/<path class="real" d="([^"]+)"/g)].map((m, i) => item('smap' + i, m[1]));
 test('Map.svg: deleting the corridor entrance clears both coincident room edges', () => {
   assert.equal(mapItems.length, 7);

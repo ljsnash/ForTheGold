@@ -5,7 +5,7 @@ import { appearanceTargets, applyItemAppearance, hasFillArea } from '../src/appe
 import { parsePath, pathD, buildNetwork, coincidentPieces, removePieces, at, distance, point } from '../src/geometry.js';
 import { defaultStyle, itemMarkup, exportSVG } from '../src/svg-io.js';
 
-const source = await readFile(new URL('../examples/Map.svg', import.meta.url), 'utf8');
+const source = await readFile(new URL('./fixtures/Map-original.svg', import.meta.url), 'utf8');
 function mapDocument() {
   return {
     version: 1, name: 'Map.svg', width: 702, height: 1723, background: 'transparent', defs: '',

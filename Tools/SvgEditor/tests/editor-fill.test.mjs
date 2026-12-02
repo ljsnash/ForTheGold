@@ -1,57 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import vm from 'node:vm';
-import { readFile } from 'node:fs/promises';
 import * as geometry from '../src/geometry.js';
 import * as svgIO from '../src/svg-io.js';
-import * as appearance from '../src/appearance.js';
-
-const source = await readFile(new URL('../src/editor.js', import.meta.url), 'utf8');
-const startup = source.lastIndexOf('\nrender();\ntry {');
-assert.ok(startup > 0, 'Editor startup boundary must be present');
-
-// Exercise the actual inspector and registered native color-control handlers.
-// Only DOM presentation and browser startup are stubbed; geometry, appearance,
-// selection, history and SVG serialization use the production implementation.
-function editorHarness(doc, partial = false) {
-  const elements = new Map();
-  const element = id => {
-    if (!elements.has(id)) {
-      const classes = new Set();
-      elements.set(id, {
-        id, type: id.endsWith('-color') ? 'color' : 'text', value: id.endsWith('-color') ? '#ffff00' : '',
-        style: {}, dataset: {}, disabled: false, hidden: false, clientWidth: 900, clientHeight: 700,
-        classList: { add: v => classes.add(v), remove: v => classes.delete(v), toggle: (v, on) => on ? classes.add(v) : classes.delete(v) },
-        setAttribute() {}, addEventListener() {}, getContext: () => ({ isPointInPath: () => false }),
-        querySelectorAll: () => [...elements.values()].filter(el => /color|text|width|opacity|dash|linecap|no-fill|no-stroke/.test(el.id))
-      });
-    }
-    return elements.get(id);
-  };
-  const document = { getElementById: element, activeElement: null, querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, createElement: element };
-  let nextId = 0;
-  const context = vm.createContext({
-    ...geometry, ...svgIO, ...appearance,
-    uid: () => 'suitest' + ++nextId, structuredClone,
-    document, window: { addEventListener() {} },
-    CSS: { supports: (property, value) => /^#[\da-f]{6}$/i.test(value) },
-    ResizeObserver: class { observe() {} },
-    setTimeout: () => 1, clearTimeout() {},
-    localStorage: { setItem() {}, getItem: () => null }
-  });
-  vm.runInContext(source.slice(0, startup).replace(/^import .*;\r?\n/gm, ''), context);
-  const state = vm.runInContext('S', context);
-  state.doc = structuredClone(doc);
-  if (partial) {
-    state.pieces = new Set(geometry.buildNetwork(state.doc.items).filter(p => p.pi < 2).map(p => p.key));
-    state.tool = 'partial';
-  } else {
-    state.selection = new Set(state.doc.items.map(item => item.id));
-    state.tool = 'select';
-  }
-  vm.runInContext('render()', context);
-  return { state, element, document, run: code => vm.runInContext(code, context) };
-}
+import { editorHarness } from './helpers/editor-harness.mjs';
 function fixture(d = 'M150 100V125 M270 100V125') {
   return { version: 1, name: 'selection.svg', width: 500, height: 200, background: '#ffffff', defs: '', items: [
     { id: 'sframe', type: 'path', name: 'Frame', paths: geometry.parsePath(d), style: svgIO.defaultStyle() }

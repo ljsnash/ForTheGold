@@ -6,7 +6,7 @@ import { parsePath, pathD, point, at, distance, flatten, buildNetwork, removePie
 import { applyItemAppearance } from '../src/appearance.js';
 import { defaultStyle, itemMarkup } from '../src/svg-io.js';
 
-const source = await readFile(new URL('../examples/Map.svg', import.meta.url), 'utf8');
+const source = await readFile(new URL('./fixtures/Map-original.svg', import.meta.url), 'utf8');
 function screenshotRoom() {
   const items = [...source.matchAll(/<path class="real" d="([^"]+)"/g)].map((m, i) => ({
     id: 'smap' + i, type: 'path', name: 'Room ' + i, paths: parsePath(m[1]), style: defaultStyle()

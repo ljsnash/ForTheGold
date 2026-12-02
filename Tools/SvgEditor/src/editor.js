@@ -1,6 +1,7 @@
-import { clone, point, add, sub, distance, line, cubic, at, nearest, pathD, segmentD, parsePath, buildNetwork, coincidentPieces, connectedRun, removePieces, repairLegacyFill, rectangle, ellipse, pathsBounds } from './geometry.js';
+import { clone, point, add, sub, distance, line, cubic, at, nearest, pathD, segmentD, parsePath, buildNetwork, coincidentPieces, connectedRun, removePieces, repairLegacyFill, recoverRectangleFill, rectangle, ellipse, pathsBounds } from './geometry.js';
 import { uid, defaultStyle, itemMarkup, exportSVG, importSVG, downloadFile, itemBounds, applyMatrix, validateProject } from './svg-io.js';
 import { appearanceTargets, applyItemAppearance, selectionFillPlan, insertSelectionFill } from './appearance.js';
+import { computeSmartAlignment } from './alignment.js';
 
 const $ = id => document.getElementById(id);
 const icons = {
@@ -17,6 +18,8 @@ const icons = {
   partial: '<path d="M4 18 10 6l6 12M7 12h10" stroke-dasharray="2 3"/><path d="M7 12h10" stroke-width="2.5"/><rect x="5" y="10" width="4" height="4" fill="currentColor" stroke="none"/><rect x="15" y="10" width="4" height="4" fill="currentColor" stroke="none"/>',
   grid: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M9 4v16m6-16v16M4 9h16M4 15h16"/>',
   magnet: '<path d="M5 4v10a7 7 0 0 0 14 0V4h-5v10a2 2 0 0 1-4 0V4zM5 8h5m4 0h5"/>',
+  align: '<path d="M12 2v20M3 7h6v5H3zm12 5h6v5h-6z" stroke-dasharray="0"/><path d="M3 4h18" stroke-dasharray="2 3"/>',
+  coordinates: '<path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="5"/><path d="M12 12h.01"/>',
   cursor: '<path d="m6 3 14 10-7 1-3 7z"/>',
   nodes: '<path d="m5 17 5-10 9 10M10 7l8-3"/><rect x="3" y="15" width="4" height="4"/><rect x="8" y="5" width="4" height="4"/><rect x="17" y="15" width="4" height="4"/><circle cx="18" cy="4" r="2"/>',
   line: '<path d="m5 19 14-14"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="5" r="1.5"/>',
@@ -38,10 +41,17 @@ document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.da
 const toolNames = { select: '对象选择', partial: '局部选择', node: '节点编辑', line: '直线', polyline: '折线 / 路径', rect: '矩形', ellipse: '椭圆', pencil: '自由绘制', text: '文字', trim: '局部橡皮擦', hand: '平移' };
 const hints = { select: '拖动移动对象 · Shift 多选 · 拖动空白框选', partial: '悬停预览线段 · 点击选择 · Delete 删除', node: '拖动端点与控制柄 · 双击直线转为曲线', line: '拖动绘制直线 · Shift 约束为 45°', polyline: '点击添加节点 · Enter 完成 · 点击起点闭合', rect: '拖动绘制矩形 · Shift 绘制正方形', ellipse: '拖动绘制椭圆 · Shift 绘制正圆', pencil: '按住鼠标自由绘制', text: '点击画布添加文字', trim: '点击擦除交点之间的线段 · Ctrl+Z 撤销', hand: '拖动画布平移 · 滚轮缩放' };
 const storageKey = 'forthegold-svg-studio-v1';
+const preferencesKey = 'forthegold-svg-studio-preferences-v1';
+function readPreferences() {
+  try { const value = JSON.parse(localStorage.getItem(preferencesKey)); return value && typeof value === 'object' ? value : {}; }
+  catch { return {}; }
+}
+const preferences = readPreferences();
 const S = {
   doc: { version: 1, name: '未命名.svg', width: 1000, height: 800, background: 'transparent', defs: '', items: [] },
   tool: 'partial', selection: new Set(), pieces: new Set(), hover: null, network: null,
   zoom: 1, pan: point(0, 0), grid: true, snap: false, gridSize: 10, overlap: true, intersections: true, tolerance: 8,
+  smartAlign: preferences.smartAlign !== false, showCoordinates: preferences.showCoordinates !== false, pointer: null, guides: [],
   style: defaultStyle(), undo: [], redo: [], drag: null, polyline: null, space: false, clipboard: null, textPoint: null
 };
 const canvas = $('canvas'), workspace = $('workspace');
@@ -83,7 +93,7 @@ function mutate(fn, message, coalesceKey = null) {
   if (changed && message) toast(message);
   render();
 }
-function clearSelection() { S.selection.clear(); S.pieces.clear(); S.hover = null; }
+function clearSelection() { S.selection.clear(); S.pieces.clear(); S.hover = null; S.guides = []; }
 function restore(value) {
   S.doc = JSON.parse(value); clearSelection(); S.network = null; S.polyline = null; S.drag = null; paintHistory = null;
   render(); autoSave();
@@ -98,7 +108,7 @@ function redo() {
 }
 function setTool(tool) {
   if (S.drag) cancelDrag();
-  S.tool = tool; S.hover = null; S.polyline = null;
+  S.tool = tool; S.hover = null; S.polyline = null; S.guides = [];
   if (!['partial', 'trim'].includes(tool)) S.pieces.clear();
   render();
 }
@@ -108,6 +118,40 @@ function screenPoint(event) {
 }
 const worldPoint = p => point((p.x - S.pan.x) / S.zoom, (p.y - S.pan.y) / S.zoom);
 const snapped = p => S.snap ? point(Math.round(p.x / S.gridSize) * S.gridSize, Math.round(p.y / S.gridSize) * S.gridSize) : p;
+function savePreferences() {
+  try { localStorage.setItem(preferencesKey, JSON.stringify({ smartAlign: S.smartAlign, showCoordinates: S.showCoordinates })); } catch { /* Preferences are optional. */ }
+}
+function updatePointer(screen = S.pointer) {
+  S.pointer = screen;
+  $('pointer-position').hidden = !S.showCoordinates;
+  const inside = screen && screen.x >= 0 && screen.y >= 0 && screen.x <= workspace.clientWidth && screen.y <= workspace.clientHeight;
+  $('pointer-tooltip').hidden = !S.showCoordinates || !inside;
+  if (!S.showCoordinates || !screen) return;
+  const p = worldPoint(screen), text = 'X ' + round(p.x) + '　Y ' + round(p.y);
+  $('pointer-position').textContent = text; $('pointer-tooltip').textContent = text;
+  $('pointer-tooltip').style.left = Math.max(6, Math.min(screen.x + 18, workspace.clientWidth - 155)) + 'px';
+  $('pointer-tooltip').style.top = Math.max(6, Math.min(screen.y + 20, workspace.clientHeight - 35)) + 'px';
+}
+function alignmentSetup(ids, items = S.doc.items) {
+  const moving = new Set(ids);
+  return {
+    bounds: unionBounds(items.filter(item => moving.has(item.id))),
+    targets: items.filter(item => !moving.has(item.id) && !item.hidden).map(item => ({
+      id: item.id, bounds: itemBounds(item),
+      rectangle: item.type === 'path' && !!recoverRectangleFill(item.fillPaths || item.paths)
+    })).filter(target => target.bounds)
+  };
+}
+function alignedMove(drag, proposed, event) {
+  let delta = proposed, x = true, y = true;
+  if (event.shiftKey) {
+    if (Math.abs(delta.x) > Math.abs(delta.y)) { delta = point(delta.x, 0); y = false; }
+    else { delta = point(0, delta.y); x = false; }
+  }
+  const result = computeSmartAlignment(drag.alignment.bounds, drag.alignment.targets, delta, S.zoom, { enabled: S.smartAlign && !event.altKey, x, y });
+  S.guides = result.guides;
+  return result.delta;
+}
 function constrain(start, p, square = false) {
   const dx = p.x - start.x, dy = p.y - start.y;
   if (square) { const m = Math.max(Math.abs(dx), Math.abs(dy)); return point(start.x + Math.sign(dx || 1) * m, start.y + Math.sign(dy || 1) * m); }
@@ -136,6 +180,7 @@ function zoomTo(zoom, anchor = point(workspace.clientWidth / 2, workspace.client
 function renderView() {
   $('viewport').setAttribute('transform', 'translate(' + S.pan.x + ' ' + S.pan.y + ') scale(' + S.zoom + ')');
   $('zoom-value').textContent = Math.round(S.zoom * 100) + '%';
+  updatePointer();
 }
 function renderScene() {
   $('editor-defs').innerHTML = '<pattern id="editor-grid" width="' + S.gridSize + '" height="' + S.gridSize + '" patternUnits="userSpaceOnUse"><path d="M ' + S.gridSize + ' 0 L 0 0 0 ' + S.gridSize + '" fill="none" stroke="#c8d0d9" stroke-opacity=".6" stroke-width="' + (0.5 / Math.max(0.4, S.zoom)) + '"/></pattern>' + S.doc.defs;
@@ -153,7 +198,8 @@ function selectionHandles(box) {
     ['nw', box.x, box.y], ['n', box.x + box.width / 2, box.y], ['ne', box.x + box.width, box.y],
     ['e', box.x + box.width, box.y + box.height / 2], ['se', box.x + box.width, box.y + box.height],
     ['s', box.x + box.width / 2, box.y + box.height], ['sw', box.x, box.y + box.height], ['w', box.x, box.y + box.height / 2]
-  ].map(([name, x, y]) => ({ name, p: point(x, y) }));
+  ].map(([name, x, y]) => ({ name, p: point(x, y) })).filter(handle =>
+    distance(handle.p, point(box.x + box.width / 2, box.y + box.height / 2)) * S.zoom >= 12);
 }
 function nodesOf(item) {
   const nodes = [];
@@ -173,6 +219,11 @@ function nodesOf(item) {
 }
 function renderOverlay() {
   let output = '';
+  for (const guide of S.guides) {
+    const a = guide.axis === 'x' ? point(guide.value, guide.from) : point(guide.from, guide.value);
+    const b = guide.axis === 'x' ? point(guide.value, guide.to) : point(guide.to, guide.value);
+    output += overlayPath('M' + a.x + ' ' + a.y + 'L' + b.x + ' ' + b.y, '#cf4194', 1, '4 3');
+  }
   if (['partial', 'trim'].includes(S.tool)) {
     if (S.intersections) {
       const counts = new Map();
@@ -286,6 +337,8 @@ function render() {
   document.querySelectorAll('[data-mode]').forEach(el => el.classList.toggle('active', el.dataset.mode === S.tool));
   $('tool-name').textContent = toolNames[S.tool]; $('hint-text').textContent = hints[S.tool];
   $('grid-btn').classList.toggle('active', S.grid); $('snap-btn').classList.toggle('active', S.snap);
+  $('align-btn').classList.toggle('active', S.smartAlign); $('coordinates-btn').classList.toggle('active', S.showCoordinates);
+  $('align-btn').setAttribute('aria-pressed', S.smartAlign); $('coordinates-btn').setAttribute('aria-pressed', S.showCoordinates);
   $('grid-btn').setAttribute('aria-pressed', S.grid); $('snap-btn').setAttribute('aria-pressed', S.snap);
   $('undo-btn').disabled = !S.undo.length; $('redo-btn').disabled = !S.redo.length;
   canvas.style.cursor = S.space || S.tool === 'hand' ? 'grab' : ['select', 'partial', 'node'].includes(S.tool) ? 'default' : 'crosshair';
@@ -424,7 +477,7 @@ function moveNode(node, p) {
 }
 function cancelDrag() {
   if (S.drag?.before) S.doc = JSON.parse(S.drag.before);
-  S.drag = null; S.network = null; S.hover = null;
+  S.drag = null; S.network = null; S.hover = null; S.guides = [];
   render();
 }
 
@@ -432,6 +485,7 @@ canvas.addEventListener('pointerdown', event => {
   if (event.button > 1) return;
   canvas.focus(); event.preventDefault(); canvas.setPointerCapture(event.pointerId);
   const screen = screenPoint(event), p = worldPoint(screen), snap = snapped(p);
+  updatePointer(screen); S.guides = [];
   if (event.button === 1 || S.space || S.tool === 'hand') {
     S.drag = { type: 'pan', screen, pan: { ...S.pan } }; canvas.style.cursor = 'grabbing'; return;
   }
@@ -483,7 +537,7 @@ canvas.addEventListener('pointerdown', event => {
       S.pieces.clear();
       if (event.shiftKey) { if (S.selection.has(item.id)) S.selection.delete(item.id); else S.selection.add(item.id); }
       else if (!S.selection.has(item.id)) S.selection = new Set([item.id]);
-      if (S.tool === 'select') S.drag = { type: 'move', start: snap, screen, before: snapshot(), ids: [...S.selection], started: false };
+      if (S.tool === 'select') S.drag = { type: 'move', start: snap, screen, before: snapshot(), ids: [...S.selection], started: false, alignment: alignmentSetup([...S.selection]) };
       render(); return;
     }
   }
@@ -493,7 +547,7 @@ canvas.addEventListener('pointerdown', event => {
 });
 canvas.addEventListener('pointermove', event => {
   const screen = screenPoint(event), p = worldPoint(screen), snap = snapped(p);
-  $('pointer-position').textContent = 'X ' + round(p.x) + '　Y ' + round(p.y);
+  updatePointer(screen);
   if (S.polyline) { S.polyline.cursor = event.shiftKey ? constrain(S.polyline.points.at(-1), snap) : snap; renderOverlay(); return; }
   const drag = S.drag;
   if (!drag) {
@@ -520,18 +574,17 @@ canvas.addEventListener('pointermove', event => {
   }
   if (drag.type === 'partial') {
     if (!drag.started && distance(screen, drag.screen) > 4) {
-      drag.started = true; extractParts(drag.parts); drag.base = clone(S.doc.items); drag.ids = [...S.selection];
+      drag.started = true; extractParts(drag.parts); drag.base = clone(S.doc.items); drag.ids = [...S.selection]; drag.alignment = alignmentSetup(drag.ids);
     }
     if (!drag.started) return;
-    const delta = sub(snap, drag.start), matrix = new DOMMatrix().translate(delta.x, delta.y);
+    const delta = alignedMove(drag, sub(snap, drag.start), event), matrix = new DOMMatrix().translate(delta.x, delta.y);
     S.doc.items = clone(drag.base).map(i => drag.ids.includes(i.id) ? applyMatrix(i, matrix) : i);
     renderScene(); renderOverlay(); renderInspector(); return;
   }
   if (drag.type === 'move') {
     if (!drag.started && distance(screen, drag.screen) < 3) return;
     drag.started = true;
-    let delta = sub(snap, drag.start);
-    if (event.shiftKey) delta = Math.abs(delta.x) > Math.abs(delta.y) ? point(delta.x, 0) : point(0, delta.y);
+    const delta = alignedMove(drag, sub(snap, drag.start), event);
     const matrix = new DOMMatrix().translate(delta.x, delta.y);
     S.doc.items = JSON.parse(drag.before).items.map(item => drag.ids.includes(item.id) && !item.locked ? applyMatrix(item, matrix) : item);
   }
@@ -554,7 +607,7 @@ canvas.addEventListener('pointermove', event => {
 canvas.addEventListener('pointerup', event => {
   const drag = S.drag;
   if (!drag) return;
-  S.drag = null;
+  S.drag = null; S.guides = [];
   if (drag.type === 'draw') {
     if (drag.preview && distance(drag.start, drag.current) * S.zoom > 2 || S.tool === 'pencil' && drag.points.length > 2) {
       mutate(() => addPath(drag.preview, toolNames[S.tool] + ' ' + (S.doc.items.length + 1)));
@@ -579,7 +632,7 @@ canvas.addEventListener('pointerup', event => {
 });
 canvas.addEventListener('pointercancel', cancelDrag);
 canvas.addEventListener('lostpointercapture', () => { if (S.drag) cancelDrag(); });
-canvas.addEventListener('pointerleave', () => { if (!S.drag) { S.hover = null; renderOverlay(); } });
+canvas.addEventListener('pointerleave', () => { updatePointer(null); if (!S.drag) { S.hover = null; renderOverlay(); } });
 canvas.addEventListener('wheel', event => {
   event.preventDefault();
   if (event.shiftKey && !event.ctrlKey) { S.pan.x -= event.deltaY; S.pan.y -= event.deltaX; renderView(); }
@@ -698,6 +751,8 @@ $('extract-btn').onclick = () => mutate(() => extractParts(), '线段已分离�
 $('duplicate-btn').onclick = duplicate;
 $('grid-btn').onclick = () => { S.grid = !S.grid; render(); };
 $('snap-btn').onclick = () => { S.snap = !S.snap; render(); };
+$('align-btn').onclick = () => { S.smartAlign = !S.smartAlign; S.guides = []; savePreferences(); render(); };
+$('coordinates-btn').onclick = () => { S.showCoordinates = !S.showCoordinates; savePreferences(); render(); };
 $('grid-size').onchange = event => { S.gridSize = Math.max(1, Math.min(200, Number(event.target.value) || 10)); renderScene(); };
 $('overlap-check').onchange = event => {
   S.overlap = event.target.checked;
