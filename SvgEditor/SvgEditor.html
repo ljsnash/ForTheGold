@@ -1,0 +1,1774 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>ForTheGold · SVG 编辑器</title>
+  <style>
+:root{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;color:#27303d;background:#f7f8fa;font-size:14px;font-synthesis:none;--green:#087f61;--green-light:#e4f4ee;--border:#e5e8ed;--muted:#87909d}
+*{box-sizing:border-box}body{margin:0;overflow:hidden}button,input,select{font:inherit}button{cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;color:inherit;white-space:nowrap}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #0b9870;outline-offset:2px}button:hover:not(:disabled){background:#edf0f3}input,select{width:100%;min-width:0;color:#323a47;background:#f8f9fb;border:1px solid var(--border);border-radius:6px;padding:8px 9px;outline:none}input:focus,select:focus{border-color:#21a17e}input[type=color]{width:25px;height:25px;padding:2px;cursor:pointer;border-radius:5px;flex:none}input[type=checkbox]{accent-color:var(--green);width:15px;height:15px;margin:0;flex:none}input[type=range]{padding:0;accent-color:var(--green);border:none;height:18px}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{opacity:0}input:hover::-webkit-inner-spin-button{opacity:1}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4 3 3 3-3' fill='none' stroke='%23747e8c' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding-right:23px}svg.icon{width:18px;height:18px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}kbd{font:11px "Segoe UI",sans-serif;border:1px solid #dce1e7;border-radius:4px;padding:1px 4px;color:#7f8997;background:#fafbfd}.muted{color:var(--muted)}[hidden]{display:none!important}.header{height:66px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:24px;background:white;z-index:5;position:relative}.brand{display:flex;align-items:center;gap:11px;width:196px;flex:none;font-size:16px;font-weight:650;letter-spacing:-.4px}.brand small{display:block;font-size:9px;letter-spacing:2.2px;color:#8d96a2;font-weight:600;margin-top:3px}.brand-mark{width:33px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;background:#18392f;font-family:Georgia,serif;font-size:24px;font-style:italic;letter-spacing:-7px;padding-right:7px}.brand-mark span{color:#a8d3a8;font-size:20px;transform:translateY(3px)}.document-title{display:flex;align-items:center;gap:10px;min-width:140px;flex:1}.document-title input{border:0;background:transparent;font-weight:600;width:160px;padding:8px 5px}.local-tag{color:#828b98;border:1px solid #e8ebef;padding:3px 7px;border-radius:4px;font-size:11px;white-space:nowrap}.header-actions{display:flex;align-items:center;gap:6px}.quiet{padding:9px 11px;border-radius:6px}.primary{background:var(--green);color:white;border:1px solid var(--green);border-radius:6px;padding:9px 14px;font-weight:550}.primary:hover:not(:disabled){background:#066d53}.icon-button{width:30px;height:30px;border-radius:5px;padding:5px;flex:none}.app-body{display:grid;grid-template-columns:216px minmax(350px,1fr) 272px;height:calc(100dvh - 66px)}.sidebar{background:#fbfcfd;border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0}.panel-heading{display:flex;align-items:center;justify-content:space-between;padding:22px 18px 13px;font-weight:600;font-size:13px}.panel-heading .muted{font-size:10px;letter-spacing:1px;font-weight:500}.example-card{margin:0 12px 25px;padding:12px 10px;background:white;border:1px solid var(--border);border-radius:7px;text-align:left;justify-content:flex-start;gap:9px}.example-card strong{font-weight:600;font-size:13px}.example-card small{display:block;color:#9098a4;font-size:10px;margin-top:4px}.example-card>span:last-child{margin-left:auto;color:#9199a6}.example-card>span:last-child svg{width:13px}.file-icon{color:var(--green);background:var(--green-light);padding:7px;border-radius:5px}.sidebar-label{padding:0 17px 13px;color:#939ba7;font-size:11px;display:flex;justify-content:space-between}.layer-toolbar{display:flex;align-items:center;padding:10px 13px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);gap:7px;color:#707b8a;font-size:12px}.layer-toolbar strong{flex:1;font-weight:550;color:#4b5564}.layer-toolbar .icon-button{width:24px;height:24px}.layers{flex:1;overflow:auto;padding:8px;min-height:100px}.layer{display:flex;align-items:center;gap:7px;height:37px;border-radius:5px;margin:2px 0;padding:0 5px 0 8px;font-size:12px;color:#626d7d;cursor:pointer;border:1px solid transparent;user-select:none}.layer:hover{background:#f0f3f6}.layer.selected{background:#e5f3ee;border-color:#cce8dd;color:#08694f}.layer .layer-name{overflow:hidden;text-overflow:ellipsis;flex:1;white-space:nowrap}.layer svg.icon{width:15px;height:15px}.layer .icon-button{width:21px;height:24px;opacity:0;padding:3px}.layer:hover .icon-button,.layer .icon-button.is-on{opacity:.8}.layer.is-hidden .layer-name{opacity:.45}.sidebar-bottom{margin:12px;padding:13px;border:1px solid #deebe5;border-radius:7px;background:#f3f9f6;color:#4e7667}.tip-title{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600}.tip-title svg{width:15px}.sidebar-bottom p{font-size:11px;line-height:1.9;color:#7b8d85;margin:8px 0}.sidebar-bottom kbd{font-size:10px}.text-button{color:var(--green);font-size:11px;padding:3px 0}.text-button svg{width:13px;height:13px}.main{display:flex;flex-direction:column;min-width:0;min-height:0}.contextbar{height:52px;display:flex;align-items:center;gap:13px;padding:0 15px;background:#fff;border-bottom:1px solid var(--border);flex:none}.history-buttons{display:flex;gap:1px}.divider{height:22px;width:1px;background:var(--border)}.mode-switch{display:flex;align-items:center;background:#f3f5f7;border:1px solid #e8ebef;border-radius:6px;padding:3px;gap:3px}.mode-switch button{font-size:12px;padding:5px 9px;border-radius:4px;gap:7px}.mode-switch button.active{color:var(--green);background:white;box-shadow:0 1px 4px #142f2710}.mode-switch kbd{border:0;background:transparent;font-size:10px}.mode-switch svg{width:14px;height:14px}.context-spacer{flex:1}.toggle{font-size:11px;color:#8d96a2;padding:7px 5px;border-radius:4px}.toggle svg{width:15px;height:15px}.toggle.active{color:var(--green)}.workspace{flex:1;position:relative;overflow:hidden;background:#edf0f3;min-height:0;touch-action:none}.workspace #canvas{width:100%;height:100%;display:block;outline:none;user-select:none;touch-action:none}.workspace #paper{filter:drop-shadow(0 2px 8px #1b2c3b0d)}#drawing{pointer-events:none}#overlay{pointer-events:none}.toolrail{position:absolute;left:15px;top:17px;display:flex;flex-direction:column;gap:3px;padding:6px;background:white;border:1px solid #e1e6eb;border-radius:9px;box-shadow:0 3px 14px #26364a08}.toolrail button{width:34px;height:34px;color:#6c7785;border-radius:5px}.toolrail button.active{background:var(--green-light);color:var(--green)}.tool-separator{height:1px;background:var(--border);margin:4px}.canvas-badge{position:absolute;top:17px;left:80px;display:flex;align-items:center;gap:9px;font-size:10px;color:#939da9;pointer-events:none}.canvas-badge #tool-name{background:#f9fafbd9;color:#6e7a89;border:1px solid #e1e6eb;border-radius:4px;padding:4px 8px;font-size:11px}.canvas-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;box-shadow:0 2px 10px #2133440b;background:#ffffffed;border:1px solid #e1e6eb;border-radius:7px;padding:10px 10px 10px 13px;color:#6f7d8a;font-size:11px;white-space:nowrap;max-width:calc(100% - 30px)}.canvas-hint>span:first-child{color:var(--green)}.canvas-hint svg{width:15px;height:15px}.canvas-hint button{color:#a1a8b0;margin-left:7px;border-left:1px solid var(--border);font-size:16px;padding-left:10px}.zoom-controls{position:absolute;bottom:77px;right:18px;display:flex;align-items:center;padding:4px;background:white;box-shadow:0 2px 10px #1b2f4308;border:1px solid #e0e5ea;border-radius:7px}.zoom-controls button{height:28px;min-width:28px;border-radius:4px;font-size:17px}.zoom-controls #zoom-value{font-size:11px;min-width:46px;font-variant-numeric:tabular-nums}.zoom-controls>span{width:1px;height:16px;background:var(--border);margin:0 3px}.zoom-controls svg{width:15px;height:15px}.dropzone{display:none;position:absolute;inset:10px;border:2px dashed var(--green);border-radius:12px;background:#e4f4eef0;z-index:20;align-items:center;justify-content:center;color:var(--green);font-weight:600}.dropzone.visible{display:flex;pointer-events:none}.statusbar{height:28px;display:flex;align-items:center;gap:15px;background:#fff;border-top:1px solid var(--border);padding:0 12px;color:#9ba3ae;font-size:10px;flex:none}.statusbar #status{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6d7d8b}.statusbar #pointer-position{font-variant-numeric:tabular-nums}.inspector{border-left:1px solid var(--border);background:#fff;overflow-y:auto;scrollbar-width:thin}.inspector-tabs{display:flex;align-items:center;justify-content:space-between;padding:0 17px;height:52px;border-bottom:1px solid var(--border);font-size:12px}.inspector-tabs .active{align-self:stretch;display:flex;align-items:center;border-bottom:2px solid var(--green);font-weight:600}.inspector-tabs button{font-size:11px;color:#8993a1;padding:7px;border-radius:5px}section{padding:18px 17px;border-bottom:1px solid #edf0f3}.eyebrow{font-size:10px;color:#939da8;letter-spacing:.4px}.selection-title{margin-top:13px;display:flex;align-items:center;gap:8px}.selection-title>span:first-child{color:var(--green)}.selection-title strong{font-size:14px;font-weight:600;flex:1}.selection-title #selection-count{background:#edf5f1;color:var(--green);padding:2px 6px;border-radius:4px;font-size:10px}.selection-section p{font-size:11px;color:#8b95a3;line-height:1.9;margin:10px 0 15px;min-height:40px}.delete-button{width:100%;background:#edf6f2;color:var(--green);border:1px solid #d6e9df;border-radius:6px;padding:9px 10px;font-size:12px;justify-content:flex-start}.delete-button kbd{margin-left:auto;background:transparent;color:#8aa99c;border-color:#d4e5dc;font-size:10px}.delete-button svg{width:15px;height:15px}.delete-button:hover:not(:disabled){background:#dff1e9}.two-actions{display:flex;gap:8px;margin-top:8px}.two-actions button{flex:1;padding:7px;border:1px solid var(--border);border-radius:5px;font-size:11px;color:#7e8997}.section-heading{font-size:12px;font-weight:600;margin-bottom:15px;display:flex;align-items:center;justify-content:space-between;gap:6px}.section-heading>span:not(.feature-tag){color:#9ca4af;font-size:10px;font-weight:400}.feature-tag{font-size:8px;letter-spacing:.6px;color:#8b9c93;background:#f1f6f3;border:1px solid #e3ece7;padding:2px 4px;border-radius:3px;font-weight:500}.check-row{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:11px;color:#778292}.info-dot{font-family:Georgia,serif;font-size:9px;border:1px solid #c8cfd8;color:#9ca6b3;border-radius:50%;width:12px;height:12px;display:flex;align-items:center;justify-content:center;margin-left:auto;cursor:help}.tolerance-row{display:flex;align-items:center;gap:9px;font-size:10px;color:#8e98a6;margin-top:18px}.tolerance-row label{white-space:nowrap}.tolerance-row input{width:80px;flex:1}.tolerance-row>span{font-variant-numeric:tabular-nums;white-space:nowrap}.color-row{display:flex;align-items:center;gap:6px;margin:10px 0;font-size:11px;color:#87919f}.color-row>span{width:35px}.color-row input[type=text]{font:11px "Segoe UI",sans-serif;height:29px;padding:5px}.small-button{height:27px;width:25px;border:1px solid var(--border);border-radius:4px;font-size:16px;flex:none;color:#9ca4b0}.field-pair{display:flex;gap:10px;margin:12px 0}.field-pair>label{flex:1;min-width:0;font-size:10px;color:#8c96a3}.field-pair input,.field-pair select{margin-top:6px;font-size:11px;height:32px}.number-field{position:relative}.number-field>input{padding-right:25px}.number-field>span{position:absolute;right:9px;bottom:8px;color:#a4acb7;font-size:10px}.full-field{display:block;color:#8c96a3;font-size:11px;margin-top:12px}.full-field>input,.full-field>select,.full-field>.number-field{margin-top:6px}.full-field input,.full-field select{font-size:12px}#rotate-btn{font-size:10px}dialog{color:#27303d;border:1px solid #dce4e0;border-radius:14px;padding:27px;width:min(640px,calc(100vw - 40px));box-shadow:0 20px 100px #142c2740}dialog::backdrop{background:#1b2a3560;backdrop-filter:blur(3px)}.dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.dialog-heading h2{font-size:23px;font-weight:600;letter-spacing:-.6px;margin:10px 0}.dialog-heading .icon-button{font-size:24px;color:#82908b}.guide-demo{margin:12px 0;border:1px solid #e3ede6;border-radius:8px;background:#f5faf7;display:flex;justify-content:center;padding:5px}.guide-demo svg{width:440px;height:140px}.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 25px;margin:20px 0}.guide-grid strong{font-size:13px;font-weight:600}.guide-grid p{font-size:12px;line-height:1.9;color:#7b8891;margin:8px 0}.guide-grid kbd{margin-right:3px}.shortcut-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f7f8fa;padding:15px;border-radius:7px}.shortcut-grid>span{font-size:11px;color:#8a95a0}.shortcut-grid b{display:block;font-size:11px;color:#4c5d67;font-weight:500;margin-top:6px}.guide-footnote{font-size:11px;line-height:1.8;color:#9ba5ae;margin-top:19px}.guide-start{width:100%;margin-top:15px}#new-dialog,#text-dialog{width:420px}#new-dialog p{font-size:12px;line-height:1.8}.toast{position:fixed;bottom:45px;left:50%;transform:translate(-50%,12px);padding:11px 18px;border-radius:7px;background:#243d34;color:#fff;font-size:12px;z-index:100;opacity:0;transition:opacity .15s,transform .15s;pointer-events:none;max-width:75vw;line-height:1.7}.toast.visible{opacity:1;transform:translate(-50%,0)}.empty-layer{color:#a2abb5;font-size:12px;text-align:center;line-height:2;padding:40px 10px}
+.property-note{font-size:12px;line-height:1.8;color:#778292;margin:8px 0 12px}
+@media(min-width:1600px){.app-body{grid-template-columns:235px minmax(400px,1fr) 290px}.brand{width:215px}.header{padding-right:24px}.sidebar-label,.section-heading,.inspector-tabs{font-size:14px}.layer,.check-row,.color-row,.field-pair>label,.two-actions button,.selection-section p,.sidebar-bottom p{font-size:12px}}
+@media(max-width:1150px){.app-body{grid-template-columns:174px minmax(310px,1fr) 244px}.brand{width:154px;font-size:14px}.brand-mark{width:29px;height:30px}.header{gap:16px;padding:0 14px}.header-actions{gap:1px}.quiet{padding:8px}.document-title input{width:115px}.local-tag{display:none}.mode-switch button{padding:5px}.mode-switch kbd{display:none}.contextbar{padding:0 9px;gap:8px}.toggle>span:last-child{display:none}.sidebar-bottom{padding:10px;margin:8px}.example-card{margin:0 8px 20px;padding:10px 7px}.example-card small{font-size:9px}.example-card>span:last-child{display:none}.toolrail{left:10px}.canvas-badge{left:68px}.statusbar #save-status{display:none}section{padding:16px 13px}.canvas-hint{font-size:10px;padding:9px;gap:5px}}
+@media(max-width:900px){.app-body{grid-template-columns:minmax(320px,1fr) 235px}.sidebar{display:none}.brand{width:auto}.brand>span:last-child{display:none}.header .quiet{font-size:12px}.header-actions #new-btn{display:none}.header-actions #save-btn{display:none}.header{gap:12px}.header .primary{font-size:12px;padding:8px}.document-title{min-width:90px}.document-title input{width:120px}.canvas-hint{bottom:15px}.zoom-controls{bottom:62px}.header-actions .quiet svg{display:none}}
+@media(max-width:620px){.app-body{grid-template-columns:1fr}.inspector{display:none}.header{height:56px}.app-body{height:calc(100dvh - 56px)}.header-actions #help-btn{display:none}.contextbar{height:46px}.toolrail{padding:4px;gap:1px;top:12px}.toolrail button{width:29px;height:29px}.guide-grid,.shortcut-grid{grid-template-columns:1fr}dialog{max-height:90dvh}.canvas-badge{top:12px}.canvas-hint{white-space:normal;width:calc(100% - 25px)}}
+
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="brand-mark">F<span>G</span></span><span>ForTheGold <small>SVG STUDIO</small></span></div>
+    <div class="document-title"><input id="filename" aria-label="文档名称" value="Map.svg" spellcheck="false"><span class="local-tag">本地编辑</span></div>
+    <div class="header-actions">
+      <button id="new-btn" class="quiet">新建</button>
+      <button id="open-btn" class="quiet"><span data-icon="folder"></span>打开 SVG</button>
+      <button id="save-btn" class="quiet" title="保存可继续编辑的项目 · Ctrl+S">保存项目</button>
+      <button id="export-btn" class="primary"><span data-icon="download"></span>导出 SVG</button>
+      <button id="help-btn" class="icon-button" title="使用说明 · ? " aria-label="使用说明"><span data-icon="help"></span></button>
+    </div>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="panel-heading"><span>文档</span><span class="muted">SVG</span></div>
+      <button id="example-btn" class="example-card"><span class="file-icon" data-icon="map"></span><span><strong>Map.svg</strong><small>你的地图 · 原始示例</small></span><span data-icon="reload"></span></button>
+      <div class="sidebar-label">工作区 <span id="item-count">0 个对象</span></div>
+      <div class="layer-toolbar"><span data-icon="layers"></span><strong>对象图层</strong><button id="up-btn" class="icon-button" title="上移一层" aria-label="上移一层"><span data-icon="up"></span></button><button id="down-btn" class="icon-button" title="下移一层" aria-label="下移一层"><span data-icon="down"></span></button></div>
+      <div id="layers" class="layers" aria-label="对象图层"></div>
+      <div class="sidebar-bottom">
+        <div class="tip-title"><span data-icon="spark"></span>交点之间，自由编辑</div>
+        <p>用局部选择工具点中一小段边界，按 <kbd>Delete</kbd> 打通空间。</p>
+        <button id="demo-btn" class="text-button">查看操作提示 <span data-icon="help"></span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="contextbar">
+        <div class="history-buttons"><button id="undo-btn" class="icon-button" title="撤销 · Ctrl+Z" aria-label="撤销"><span data-icon="undo"></span></button><button id="redo-btn" class="icon-button" title="重做 · Ctrl+Shift+Z" aria-label="重做"><span data-icon="redo"></span></button></div>
+        <span class="divider"></span>
+        <div class="mode-switch" role="group" aria-label="选择模式"><button data-mode="select">对象选择 <kbd>V</kbd></button><button data-mode="partial" class="active"><span data-icon="partial"></span>局部选择 <kbd>A</kbd></button></div>
+        <span class="context-spacer"></span>
+        <button id="grid-btn" class="toggle active" title="显示网格 · G"><span data-icon="grid"></span><span>网格</span></button>
+        <button id="snap-btn" class="toggle" title="吸附到网格 · Shift+G"><span data-icon="magnet"></span><span>吸附</span></button>
+      </div>
+      <div class="workspace" id="workspace">
+        <svg id="canvas" aria-label="SVG 编辑画布" tabindex="0" xmlns="http://www.w3.org/2000/svg">
+          <defs id="editor-defs"></defs>
+          <g id="viewport">
+            <rect id="paper" x="0" y="0" fill="#fff"></rect>
+            <rect id="paper-grid" x="0" y="0" fill="url(#editor-grid)"></rect>
+            <g id="drawing"></g>
+            <g id="overlay" fill="none"></g>
+          </g>
+        </svg>
+        <div class="toolrail" role="toolbar" aria-label="绘图工具">
+          <button data-tool="select" title="对象选择 · V" aria-label="对象选择"><span data-icon="cursor"></span></button>
+          <button data-tool="partial" title="局部选择 · A" aria-label="局部选择"><span data-icon="partial"></span></button>
+          <button data-tool="node" title="节点编辑 · N" aria-label="节点编辑"><span data-icon="nodes"></span></button>
+          <span class="tool-separator"></span>
+          <button data-tool="line" title="直线 · L" aria-label="直线"><span data-icon="line"></span></button>
+          <button data-tool="polyline" title="折线 / 路径 · P" aria-label="折线"><span data-icon="pen"></span></button>
+          <button data-tool="rect" title="矩形 · R" aria-label="矩形"><span data-icon="rect"></span></button>
+          <button data-tool="ellipse" title="椭圆 · O" aria-label="椭圆"><span data-icon="ellipse"></span></button>
+          <button data-tool="pencil" title="自由绘制 · B" aria-label="自由绘制"><span data-icon="pencil"></span></button>
+          <button data-tool="text" title="文字 · T" aria-label="文字"><span data-icon="text"></span></button>
+          <span class="tool-separator"></span>
+          <button data-tool="trim" title="局部橡皮擦 · E" aria-label="局部橡皮擦"><span data-icon="eraser"></span></button>
+          <button data-tool="hand" title="平移 · H / 按住空格" aria-label="平移"><span data-icon="hand"></span></button>
+        </div>
+        <div class="canvas-badge"><span id="tool-name">局部选择</span><span id="canvas-dimensions"></span></div>
+        <div id="canvas-hint" class="canvas-hint"><span data-icon="partial"></span><span id="hint-text">悬停预览线段 · 点击选择 · Delete 删除</span><button id="dismiss-hint" aria-label="关闭提示">×</button></div>
+        <div class="zoom-controls"><button id="zoom-out" title="缩小" aria-label="缩小">−</button><button id="zoom-value" title="恢复 100%">100%</button><button id="zoom-in" title="放大" aria-label="放大">+</button><span></span><button id="fit-btn" title="适合内容 · F" aria-label="适合内容"><span data-icon="fit"></span></button></div>
+        <div id="dropzone" class="dropzone">释放以打开 SVG 或项目文件</div>
+      </div>
+      <footer class="statusbar"><span id="status">就绪</span><span id="pointer-position">X 0　Y 0</span><span id="save-status">本地自动保存</span></footer>
+    </main>
+    <aside class="inspector">
+      <div class="inspector-tabs"><span class="active">属性</span><button id="png-btn">导出 PNG</button></div>
+      <section class="selection-section">
+        <div class="eyebrow">当前选择</div>
+        <div class="selection-title"><span data-icon="partial" id="selection-icon"></span><strong id="selection-title">选择一段线条</strong><span id="selection-count">0</span></div>
+        <p id="selection-description">在任意边界上点击，单独选中两个交点之间的部分。</p>
+        <button id="delete-btn" class="delete-button" disabled><span data-icon="eraser"></span><span id="delete-label">删除所选线段</span><kbd>Del</kbd></button>
+        <div class="two-actions"><button id="extract-btn" disabled title="把所选线段分离成独立对象">分离线段</button><button id="duplicate-btn" disabled title="复制所选对象 · Ctrl+D">复制对象</button></div>
+      </section>
+      <section>
+        <div class="section-heading">局部编辑 <span class="feature-tag">FLASH STYLE</span></div>
+        <label class="check-row"><input id="overlap-check" type="checkbox" checked><span>同时选择重合线段</span><span class="info-dot" title="公共边可能来自两个图形。开启后删除时会一并清除，避免残留。">i</span></label>
+        <label class="check-row"><input id="intersections-check" type="checkbox" checked><span>显示交点</span></label>
+        <div class="tolerance-row"><label for="hit-tolerance">拾取范围</label><input id="hit-tolerance" type="range" min="3" max="20" value="8"><span id="tolerance-value">8 px</span></div>
+      </section>
+      <section id="appearance-section">
+        <div class="section-heading">外观 <span id="appearance-note">新建图形</span></div>
+        <div class="color-row"><span>描边</span><input id="stroke-color" type="color" value="#252b37" aria-label="描边颜色"><input id="stroke-text" type="text" value="#252b37" aria-label="描边值" spellcheck="false"><button id="no-stroke" class="small-button" title="无描边" aria-label="无描边">∅</button></div>
+        <div class="color-row"><span>填充</span><input id="fill-color" type="color" value="#ffffff" aria-label="填充颜色"><input id="fill-text" type="text" value="none" aria-label="填充值" spellcheck="false"><button id="no-fill" class="small-button" title="无填充" aria-label="无填充">∅</button></div>
+        <p id="fill-scope-note" class="property-note" hidden></p>
+        <div class="field-pair"><label>线宽 <div class="number-field"><input id="stroke-width" type="number" min="0" max="200" step="0.5" value="1.5"><span>px</span></div></label><label>不透明度 <div class="number-field"><input id="opacity" type="number" min="0" max="100" step="5" value="100"><span>%</span></div></label></div>
+        <div class="field-pair"><label>线型<select id="dash"><option value="">实线</option><option value="8 4">虚线</option><option value="2 4">点线</option><option value="12 4 2 4">点划线</option></select></label><label>端点<select id="linecap"><option value="round">圆形</option><option value="butt">平直</option><option value="square">方形</option></select></label></div>
+        <div id="text-fields" hidden><label class="full-field">文字内容<input id="text-content" type="text"></label><label class="full-field">字号<input id="font-size" type="number" min="1" max="500" value="24"></label></div>
+      </section>
+      <section>
+        <div class="section-heading">位置与尺寸 <button id="rotate-btn" class="text-button" title="顺时针旋转 90°">旋转 90°</button></div>
+        <div class="field-pair"><label>X<input id="pos-x" type="number" step="1" disabled></label><label>Y<input id="pos-y" type="number" step="1" disabled></label></div>
+        <div class="field-pair"><label>W<input id="size-w" type="number" min="0.01" step="1" disabled></label><label>H<input id="size-h" type="number" min="0.01" step="1" disabled></label></div>
+      </section>
+      <section>
+        <div class="section-heading">画布</div>
+        <div class="field-pair"><label>宽度<input id="doc-width" type="number" min="1" max="100000"></label><label>高度<input id="doc-height" type="number" min="1" max="100000"></label></div>
+        <label class="full-field">背景<select id="background"><option value="transparent">透明</option><option value="#ffffff">白色</option><option value="#f3f4f6">浅灰</option></select></label>
+        <label class="full-field">网格间距<div class="number-field"><input id="grid-size" type="number" min="1" max="200" value="10"><span>px</span></div></label>
+      </section>
+    </aside>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="file-input" type="file" accept=".svg,.json,.ftgsvg" hidden>
+  <dialog id="help-dialog">
+    <div class="dialog-heading"><div><span class="eyebrow">FOR THE GOLD / QUICK GUIDE</span><h2>把线条变成可编辑的局部。</h2></div><button data-close-dialog="help-dialog" class="icon-button" aria-label="关闭说明">×</button></div>
+    <div class="guide-demo"><svg viewBox="0 0 440 140"><g fill="none" stroke="#a3aab8" stroke-width="2"><path d="M25 25h140v90H25zM75 5h40v130M265 25h140v90H265zM315 5v20m40-20v20M315 115v20m40-20v20"/></g><path d="M75 25h40" fill="none" stroke="#0b9870" stroke-width="5"/><circle cx="75" cy="25" r="4" fill="white" stroke="#0b9870" stroke-width="2"/><circle cx="115" cy="25" r="4" fill="white" stroke="#0b9870" stroke-width="2"/><text x="205" y="77" text-anchor="middle" fill="#607080" font-size="14">Delete</text><text x="95" y="155" fill="#607080">选中局部</text></svg></div>
+    <div class="guide-grid"><div><strong><kbd>A</kbd> 局部选择</strong><p>悬停高亮交点之间的一小段线条，单击选择。按 Shift 可多选，也可以拖出框选区域。</p></div><div><strong><kbd>Delete</kbd> 打通空间</strong><p>只移除选中的边界。重叠边界会同时选中；填充外观会保留，曲线仍然是可编辑曲线。</p></div><div><strong><kbd>E</kbd> 局部橡皮擦</strong><p>点击直接擦除一段线条。支持直线、曲线以及同一路径内的交点，随时 Ctrl+Z 撤销。</p></div><div><strong><kbd>N</kbd> 节点编辑</strong><p>选中路径后拖动端点或贝塞尔控制柄。对象模式支持移动、缩放、旋转和多选。</p></div></div>
+    <div class="shortcut-grid"><span>撤销 / 重做<b>Ctrl+Z / Ctrl+Shift+Z</b></span><span>保存项目 / 导出 SVG<b>Ctrl+S / Ctrl+Shift+S</b></span><span>平移 / 缩放<b>空格拖动 / 滚轮</b></span><span>适合内容 / 适合画布<b>F / Shift+F</b></span><span>完成折线 / 取消<b>Enter / Escape</b></span><span>复制 / 粘贴 / 全选<b>Ctrl+C / Ctrl+V / Ctrl+A</b></span></div>
+    <p class="guide-footnote">文件在本机处理。导出 SVG 不包含辅助网格、选择框和交点标记。此编辑器专注于矢量绘图，不包含 Mathcha 的公式排版功能。</p>
+    <button data-close-dialog="help-dialog" class="primary guide-start">开始编辑</button>
+  </dialog>
+  <dialog id="new-dialog"><div class="dialog-heading"><h2>新建画布</h2><button data-close-dialog="new-dialog" class="icon-button" aria-label="取消新建">×</button></div><p class="muted">当前内容已在浏览器自动保存。建议先保存项目文件。</p><div class="field-pair"><label>宽度<input id="new-width" type="number" value="1000" min="1" max="100000"></label><label>高度<input id="new-height" type="number" value="800" min="1" max="100000"></label></div><button id="confirm-new" class="primary guide-start">创建画布</button></dialog>
+  <dialog id="text-dialog"><div class="dialog-heading"><h2>添加文字</h2><button data-close-dialog="text-dialog" class="icon-button" aria-label="取消文字">×</button></div><label class="full-field">文字内容<input id="new-text" type="text" placeholder="输入文字" autocomplete="off"></label><button id="confirm-text" class="primary guide-start">添加到画布</button></dialog>
+  <script type="module">
+// Geometry is independent of the DOM so trimming can be tested without a browser.
+const EPS = 1e-7;
+const clone = value => structuredClone(value);
+const point = (x, y) => ({ x, y });
+const add = (a, b) => point(a.x + b.x, a.y + b.y);
+const sub = (a, b) => point(a.x - b.x, a.y - b.y);
+const mul = (a, n) => point(a.x * n, a.y * n);
+const lerp = (a, b, t) => add(mul(a, 1 - t), mul(b, t));
+const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const dot = (a, b) => a.x * b.x + a.y * b.y;
+const cross = (a, b) => a.x * b.y - a.y * b.x;
+const clamp = t => Math.max(0, Math.min(1, t));
+const line = (p0, p1) => ({ kind: 'L', p0: { ...p0 }, p1: { ...p1 } });
+const cubic = (p0, c1, c2, p1) => ({ kind: 'C', p0: { ...p0 }, c1: { ...c1 }, c2: { ...c2 }, p1: { ...p1 } });
+const at = (s, t) => s.kind === 'L' ? lerp(s.p0, s.p1, t) :
+  add(add(mul(s.p0, (1 - t) ** 3), mul(s.c1, 3 * (1 - t) ** 2 * t)),
+    add(mul(s.c2, 3 * (1 - t) * t * t), mul(s.p1, t ** 3)));
+const derivative = (s, t) => s.kind === 'L' ? sub(s.p1, s.p0) :
+  add(add(mul(sub(s.c1, s.p0), 3 * (1 - t) ** 2), mul(sub(s.c2, s.c1), 6 * t * (1 - t))), mul(sub(s.p1, s.c2), 3 * t * t));
+
+function split(s, t) {
+  if (s.kind === 'L') {
+    const p = at(s, t);
+    return [line(s.p0, p), line(p, s.p1)];
+  }
+  const a = lerp(s.p0, s.c1, t), b = lerp(s.c1, s.c2, t), c = lerp(s.c2, s.p1, t);
+  const d = lerp(a, b, t), e = lerp(b, c, t), f = lerp(d, e, t);
+  return [cubic(s.p0, a, d, f), cubic(f, e, c, s.p1)];
+}
+
+function slice(s, t0, t1) {
+  if (t0 < EPS && t1 > 1 - EPS) return clone(s);
+  const left = t1 >= 1 ? clone(s) : split(s, t1)[0];
+  return t0 <= EPS ? left : split(left, t0 / t1)[1];
+}
+
+function transformPaths(paths, matrix) {
+  const f = p => point(matrix.a * p.x + matrix.c * p.y + matrix.e, matrix.b * p.x + matrix.d * p.y + matrix.f);
+  return paths.map(p => ({ ...p, start: f(p.start), segments: p.segments.map(s => s.kind === 'C' ? cubic(f(s.p0), f(s.c1), f(s.c2), f(s.p1)) : line(f(s.p0), f(s.p1))) }));
+}
+const translatePaths = (paths, dx, dy) => transformPaths(paths, { a: 1, b: 0, c: 0, d: 1, e: dx, f: dy });
+const fmt = n => String(+n.toFixed(5));
+const xy = p => fmt(p.x) + ' ' + fmt(p.y);
+function pathD(paths) {
+  return paths.map(p => 'M ' + xy(p.start) + ' ' + p.segments.map(s =>
+    s.kind === 'L' ? 'L ' + xy(s.p1) : 'C ' + xy(s.c1) + ' ' + xy(s.c2) + ' ' + xy(s.p1)).join(' ') + (p.closed ? ' Z' : '')).join(' ');
+}
+const segmentD = s => pathD([{ start: s.p0, segments: [s], closed: false }]);
+
+function arcSegments(p0, rx, ry, degrees, large, sweep, end) {
+  rx = Math.abs(rx); ry = Math.abs(ry);
+  if (!rx || !ry) return [line(p0, end)];
+  if (distance(p0, end) < EPS) return [];
+  const phi = degrees * Math.PI / 180, cos = Math.cos(phi), sin = Math.sin(phi);
+  const half = mul(sub(p0, end), 0.5);
+  const x = cos * half.x + sin * half.y, y = -sin * half.x + cos * half.y;
+  const scale = x * x / (rx * rx) + y * y / (ry * ry);
+  if (scale > 1) { rx *= Math.sqrt(scale); ry *= Math.sqrt(scale); }
+  const r2 = rx * rx * ry * ry;
+  const factor = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, (r2 - rx * rx * y * y - ry * ry * x * x) / (rx * rx * y * y + ry * ry * x * x)));
+  const cx = factor * rx * y / ry, cy = -factor * ry * x / rx;
+  const center = point(cos * cx - sin * cy + (p0.x + end.x) / 2, sin * cx + cos * cy + (p0.y + end.y) / 2);
+  const u = point((x - cx) / rx, (y - cy) / ry), v = point((-x - cx) / rx, (-y - cy) / ry);
+  let theta = Math.atan2(u.y, u.x), delta = Math.atan2(cross(u, v), dot(u, v));
+  if (!sweep && delta > 0) delta -= Math.PI * 2;
+  if (sweep && delta < 0) delta += Math.PI * 2;
+  // At most 45 degrees per cubic gives a small, documented arc approximation.
+  const count = Math.ceil(Math.abs(delta) / (Math.PI / 4)), step = delta / count;
+  const map = p => point(center.x + cos * rx * p.x - sin * ry * p.y, center.y + sin * rx * p.x + cos * ry * p.y);
+  const result = [];
+  let previous = p0;
+  for (let i = 0; i < count; i++) {
+    const a = theta + i * step, b = a + step, k = 4 / 3 * Math.tan(step / 4);
+    const next = i === count - 1 ? end : map(point(Math.cos(b), Math.sin(b)));
+    result.push(cubic(previous, map(point(Math.cos(a) - k * Math.sin(a), Math.sin(a) + k * Math.cos(a))),
+      map(point(Math.cos(b) + k * Math.sin(b), Math.sin(b) - k * Math.cos(b))), next));
+    previous = next;
+  }
+  return result;
+}
+
+function parsePath(d) {
+  const tokens = String(d).match(/[a-zA-Z]|[-+]?(?:\d*\.?\d+)(?:[eE][-+]?\d+)?/g) || [];
+  if (String(d).replace(/[a-zA-Z]|[-+]?(?:\d*\.?\d+)(?:[eE][-+]?\d+)?|[\s,]/g, '')) throw new Error('Invalid path syntax');
+  const paths = [];
+  let i = 0, command = '', current = point(0, 0), active, prev = '', control;
+  const number = () => {
+    if (i >= tokens.length || /^[a-zA-Z]$/.test(tokens[i])) throw new Error('Incomplete SVG path');
+    const n = Number(tokens[i++]);
+    if (!Number.isFinite(n)) throw new Error('Invalid path number');
+    return n;
+  };
+  while (i < tokens.length) {
+    if (/^[a-zA-Z]$/.test(tokens[i])) command = tokens[i++];
+    if (!command) throw new Error('SVG path needs a command');
+    const cmd = command.toUpperCase(), relative = command !== cmd;
+    if (!'MLHVCSQTAZ'.includes(cmd)) throw new Error('Unsupported SVG command ' + command);
+    const readPoint = () => {
+      const p = point(number(), number());
+      return relative ? add(current, p) : p;
+    };
+    if (cmd === 'M') {
+      current = readPoint();
+      active = { start: { ...current }, segments: [], closed: false };
+      paths.push(active);
+      command = relative ? 'l' : 'L';
+    } else if (cmd === 'Z') {
+      if (!active) throw new Error('Close without a subpath');
+      if (distance(current, active.start) > EPS) active.segments.push(line(current, active.start));
+      current = { ...active.start }; active.closed = true; command = '';
+    } else {
+      if (!active) throw new Error('Path must start with M');
+      if (active.closed) {
+        active = { start: { ...current }, segments: [], closed: false };
+        paths.push(active);
+      }
+      let s;
+      if (cmd === 'L') s = line(current, readPoint());
+      if (cmd === 'H') { const x = number(); s = line(current, point(relative ? current.x + x : x, current.y)); }
+      if (cmd === 'V') { const y = number(); s = line(current, point(current.x, relative ? current.y + y : y)); }
+      if (cmd === 'C') {
+        const c1 = readPoint(), c2 = readPoint(), p1 = readPoint();
+        s = cubic(current, c1, c2, p1); control = c2;
+      }
+      if (cmd === 'S') {
+        const c1 = 'CS'.includes(prev) && control ? sub(mul(current, 2), control) : current;
+        const c2 = readPoint(), p1 = readPoint();
+        s = cubic(current, c1, c2, p1); control = c2;
+      }
+      if (cmd === 'Q' || cmd === 'T') {
+        const c = cmd === 'Q' ? readPoint() : ('QT'.includes(prev) && control ? sub(mul(current, 2), control) : current);
+        const p1 = readPoint();
+        s = cubic(current, lerp(current, c, 2 / 3), lerp(p1, c, 2 / 3), p1); control = c;
+      }
+      if (cmd === 'A') {
+        const rx = number(), ry = number(), angle = number(), large = number(), sweep = number(), end = readPoint();
+        if (![0, 1].includes(large) || ![0, 1].includes(sweep)) throw new Error('Invalid arc flags');
+        active.segments.push(...arcSegments(current, rx, ry, angle, large, sweep, end));
+        current = end;
+      } else {
+        active.segments.push(s); current = { ...s.p1 };
+      }
+    }
+    if (!'CSQT'.includes(cmd)) control = undefined;
+    prev = cmd;
+  }
+  return paths;
+}
+
+function pointLineDistance(p, a, b) {
+  const ab = sub(b, a), len = dot(ab, ab);
+  const t = len < EPS * EPS ? 0 : clamp(dot(sub(p, a), ab) / len);
+  return { t, distance: distance(p, lerp(a, b, t)) };
+}
+function flatten(s, tolerance = 0.025) {
+  if (s.kind === 'L') return [{ p: s.p0, t: 0 }, { p: s.p1, t: 1 }];
+  const result = [{ p: s.p0, t: 0 }];
+  function recurse(seg, lo, hi, depth) {
+    if (depth >= 18 || Math.max(pointLineDistance(seg.c1, seg.p0, seg.p1).distance, pointLineDistance(seg.c2, seg.p0, seg.p1).distance) <= tolerance) {
+      result.push({ p: seg.p1, t: hi }); return;
+    }
+    const [left, right] = split(seg, 0.5), mid = (lo + hi) / 2;
+    recurse(left, lo, mid, depth + 1); recurse(right, mid, hi, depth + 1);
+  }
+  recurse(s, 0, 1, 0);
+  return result;
+}
+function nearest(s, p) {
+  if (s.kind === 'L') return pointLineDistance(p, s.p0, s.p1);
+  const samples = flatten(s, 0.1);
+  let best = { distance: Infinity, t: 0 }, lo = 0, hi = 1;
+  for (let i = 1; i < samples.length; i++) {
+    const a = samples[i - 1], b = samples[i], found = pointLineDistance(p, a.p, b.p);
+    if (found.distance < best.distance) {
+      best = { distance: found.distance, t: a.t + (b.t - a.t) * found.t }; lo = a.t; hi = b.t;
+    }
+  }
+  for (let i = 0; i < 28; i++) {
+    const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3;
+    if (distance(at(s, a), p) < distance(at(s, b), p)) hi = b; else lo = a;
+  }
+  const t = (lo + hi) / 2;
+  const candidates = [0, 1, t].map(t => ({ t, distance: distance(at(s, t), p) }));
+  return candidates.sort((a, b) => a.distance - b.distance)[0];
+}
+
+function boundsOfSegments(segments) {
+  const points = segments.flatMap(s => s.kind === 'C' ? [s.p0, s.c1, s.c2, s.p1] : [s.p0, s.p1]);
+  if (!points.length) return null;
+  const xs = points.map(p => p.x), ys = points.map(p => p.y);
+  const x = Math.min(...xs), y = Math.min(...ys);
+  return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y };
+}
+const pathsBounds = paths => boundsOfSegments(paths.flatMap(p => p.segments));
+const overlaps = (a, b, eps = EPS) => a.x <= b.x + b.width + eps && b.x <= a.x + a.width + eps && a.y <= b.y + b.height + eps && b.y <= a.y + a.height + eps;
+
+function lineIntersections(a, b) {
+  const r = sub(a.p1, a.p0), s = sub(b.p1, b.p0), q = sub(b.p0, a.p0);
+  const rr = dot(r, r), ss = dot(s, s), det = cross(r, s);
+  if (rr < EPS * EPS || ss < EPS * EPS) return [];
+  if (Math.abs(det) > EPS * Math.sqrt(rr * ss)) {
+    const t = cross(q, s) / det, u = cross(q, r) / det;
+    return t >= -EPS && t <= 1 + EPS && u >= -EPS && u <= 1 + EPS ? [[clamp(t), clamp(u)]] : [];
+  }
+  if (Math.abs(cross(q, r)) > EPS * Math.sqrt(rr)) return [];
+  // Include both overlap ends; cutting just the upper stroke must not leave a duplicate underneath.
+  const out = [];
+  for (const p of [a.p0, a.p1, b.p0, b.p1]) {
+    const t = dot(sub(p, a.p0), r) / rr, u = dot(sub(p, b.p0), s) / ss;
+    if (t >= -EPS && t <= 1 + EPS && u >= -EPS && u <= 1 + EPS) out.push([clamp(t), clamp(u)]);
+  }
+  return out;
+}
+function polynomialRoots(coefficients) {
+  const coeffs = [...coefficients];
+  const magnitude = Math.max(...coeffs.map(Math.abs), 1);
+  while (coeffs.length > 1 && Math.abs(coeffs[0]) < magnitude * 1e-12) coeffs.shift();
+  if (coeffs.length < 2) return [];
+  if (coeffs.length === 2) {
+    const t = -coeffs[1] / coeffs[0];
+    return t >= -EPS && t <= 1 + EPS ? [clamp(t)] : [];
+  }
+  const evalAt = t => coeffs.reduce((v, n) => v * t + n, 0);
+  const critical = polynomialRoots(coeffs.slice(0, -1).map((n, i) => n * (coeffs.length - i - 1)));
+  const limits = [0, ...critical.filter(t => t > EPS && t < 1 - EPS), 1].sort((a, b) => a - b);
+  const result = limits.filter(t => Math.abs(evalAt(t)) < magnitude * 1e-10);
+  for (let i = 1; i < limits.length; i++) {
+    let lo = limits[i - 1], hi = limits[i], flo = evalAt(lo);
+    if (flo * evalAt(hi) >= 0) continue;
+    for (let j = 0; j < 55; j++) {
+      const mid = (lo + hi) / 2, f = evalAt(mid);
+      if (flo * f <= 0) hi = mid; else { lo = mid; flo = f; }
+    }
+    result.push((lo + hi) / 2);
+  }
+  return result.filter((t, i, all) => all.findIndex(u => Math.abs(t - u) < EPS) === i);
+}
+function cubicLineIntersections(curve, straight) {
+  const r = sub(straight.p1, straight.p0), rr = dot(r, r);
+  if (rr < EPS * EPS) return [];
+  const signed = [curve.p0, curve.c1, curve.c2, curve.p1].map(p => cross(sub(p, straight.p0), r));
+  // A collinear cubic is uncommon but still needs overlap endpoints.
+  if (signed.every(v => Math.abs(v) < EPS)) {
+    const all = [];
+    for (const t of [0, 1]) {
+      const u = dot(sub(at(curve, t), straight.p0), r) / rr;
+      if (u >= -EPS && u <= 1 + EPS) all.push([t, clamp(u)]);
+    }
+    for (const u of [0, 1]) {
+      const n = nearest(curve, at(straight, u));
+      if (n.distance < 1e-4) all.push([n.t, u]);
+    }
+    return all;
+  }
+  const [a, b, c, d] = signed;
+  return polynomialRoots([-a + 3 * b - 3 * c + d, 3 * a - 6 * b + 3 * c, -3 * a + 3 * b, a]).flatMap(t => {
+    const u = dot(sub(at(curve, t), straight.p0), r) / rr;
+    return u >= -EPS && u <= 1 + EPS ? [[t, clamp(u)]] : [];
+  });
+}
+function intersections(a, b) {
+  if (!overlaps(boundsOfSegments([a]), boundsOfSegments([b]))) return [];
+  if (a.kind === 'L' && b.kind === 'L') return lineIntersections(a, b);
+  if (a.kind === 'C' && b.kind === 'L') return cubicLineIntersections(a, b);
+  if (a.kind === 'L' && b.kind === 'C') return cubicLineIntersections(b, a).map(([t, u]) => [u, t]);
+  const same = [0, 0.25, 0.5, 0.75, 1].every(t => distance(at(a, t), at(b, t)) < EPS);
+  const reverse = [0, 0.25, 0.5, 0.75, 1].every(t => distance(at(a, t), at(b, 1 - t)) < EPS);
+  if (same || reverse) return [[0, reverse ? 1 : 0], [1, reverse ? 0 : 1]];
+  const aa = flatten(a, 0.01), bb = flatten(b, 0.01), out = [];
+  for (let i = 1; i < aa.length; i++) for (let j = 1; j < bb.length; j++) {
+    for (const [t, u] of lineIntersections(line(aa[i - 1].p, aa[i].p), line(bb[j - 1].p, bb[j].p))) {
+      let ta = aa[i - 1].t + (aa[i].t - aa[i - 1].t) * t, tb = bb[j - 1].t + (bb[j].t - bb[j - 1].t) * u;
+      for (let k = 0; k < 12; k++) {
+        const delta = sub(at(b, tb), at(a, ta)), da = derivative(a, ta), db = derivative(b, tb), det = cross(da, db);
+        if (Math.abs(det) < 1e-10) break;
+        const dt = cross(delta, db) / det, du = cross(delta, da) / det;
+        ta = clamp(ta + dt); tb = clamp(tb + du);
+        if (Math.abs(dt) + Math.abs(du) < 1e-10) break;
+      }
+      if (distance(at(a, ta), at(b, tb)) < 0.03 && !out.some(([x, y]) => Math.abs(x - ta) + Math.abs(y - tb) < 1e-5)) out.push([ta, tb]);
+    }
+  }
+  // Endpoints touching a curve (including tangent joins).
+  for (const t of [0, 1]) {
+    const n = nearest(b, at(a, t)); if (n.distance < 1e-4) out.push([t, n.t]);
+    const m = nearest(a, at(b, t)); if (m.distance < 1e-4) out.push([m.t, t]);
+  }
+  return out;
+}
+
+function buildNetwork(items) {
+  const refs = [];
+  for (const item of items) {
+    if (item.type !== 'path' || item.hidden || item.locked || item.style.stroke === 'none' || item.style.strokeWidth <= 0 || item.style.opacity === 0 || item.style.strokeOpacity === 0) continue;
+    item.paths.forEach((p, pi) => p.segments.forEach((s, si) => {
+      if (s.kind === 'L' && distance(s.p0, s.p1) < EPS) return;
+      refs.push({ itemId: item.id, pi, si, s, cuts: [0, 1], bounds: boundsOfSegments([s]) });
+    }));
+  }
+  for (let i = 0; i < refs.length; i++) {
+    const a = refs[i];
+    // A looping cubic can cross itself even when there is only one source segment.
+    if (a.s.kind === 'C') {
+      const samples = flatten(a.s, 0.02);
+      for (let j = 1; j < samples.length; j++) for (let k = j + 2; k < samples.length; k++) {
+        for (const [t, u] of lineIntersections(line(samples[j - 1].p, samples[j].p), line(samples[k - 1].p, samples[k].p))) {
+          const ta = samples[j - 1].t + (samples[j].t - samples[j - 1].t) * t;
+          const tb = samples[k - 1].t + (samples[k].t - samples[k - 1].t) * u;
+          if (Math.abs(ta - tb) > 1e-4 && !(ta < EPS && tb > 1 - EPS)) a.cuts.push(ta, tb);
+        }
+      }
+    }
+    for (let j = i + 1; j < refs.length; j++) {
+      const b = refs[j];
+      if (!overlaps(a.bounds, b.bounds)) continue;
+      for (const [ta, tb] of intersections(a.s, b.s)) { a.cuts.push(ta); b.cuts.push(tb); }
+    }
+  }
+  const pieces = [];
+  for (const ref of refs) {
+    const cuts = ref.cuts.sort((a, b) => a - b).filter((t, i, all) => !i || t - all[i - 1] > 1e-6);
+    for (let i = 1; i < cuts.length; i++) {
+      if (cuts[i] - cuts[i - 1] < 1e-6) continue;
+      pieces.push({ key: ref.itemId + ':' + ref.pi + ':' + ref.si + ':' + (i - 1), itemId: ref.itemId, pi: ref.pi, si: ref.si, t0: cuts[i - 1], t1: cuts[i], s: slice(ref.s, cuts[i - 1], cuts[i]) });
+    }
+  }
+  return pieces;
+}
+
+function coincidentPieces(piece, pieces, tolerance = 0.015) {
+  return pieces.filter(other => {
+    if (other.key === piece.key) return true;
+    if (!overlaps(boundsOfSegments([piece.s]), boundsOfSegments([other.s]), tolerance)) return false;
+    return [0, 0.25, 0.5, 0.75, 1].every(t => nearest(other.s, at(piece.s, t)).distance < tolerance) &&
+      [0, 0.5, 1].every(t => nearest(piece.s, at(other.s, t)).distance < tolerance);
+  });
+}
+
+// A smooth, uninterrupted stroke remains one selectable run across internal
+// Bezier anchors. Corners and actual graph junctions are selection boundaries.
+function connectedRun(piece, pieces) {
+  const found = new Map([[piece.key, piece]]), queue = [piece];
+  while (queue.length) {
+    const current = queue.pop();
+    for (const end of [0, 1]) {
+      const p = end ? current.s.p1 : current.s.p0;
+      const touching = [];
+      for (const other of pieces) {
+        if (distance(other.s.p0, p) < 1e-4) touching.push({ other, end: 0 });
+        if (distance(other.s.p1, p) < 1e-4) touching.push({ other, end: 1 });
+      }
+      if (touching.length !== 2) continue;
+      const next = touching.find(v => v.other.key !== current.key);
+      if (!next || found.has(next.other.key) || next.other.itemId !== current.itemId || next.other.pi !== current.pi) continue;
+      const incoming = mul(derivative(current.s, end), end ? 1 : -1);
+      const outgoing = mul(derivative(next.other.s, next.end), next.end ? -1 : 1);
+      const magnitude = Math.hypot(incoming.x, incoming.y) * Math.hypot(outgoing.x, outgoing.y);
+      if (magnitude < EPS || Math.abs(cross(incoming, outgoing)) / magnitude > 1e-4 || dot(incoming, outgoing) <= 0) continue;
+      found.set(next.other.key, next.other); queue.push(next.other);
+    }
+  }
+  return [...found.values()];
+}
+
+// Older documents stored only the open stroke runs left after trimming. SVG
+// closes each run separately for filling, which can create diagonal wedges.
+// Recover a rectangle only when its surviving strokes prove the four corners
+// and at least three sides; never use an arbitrary object's bounding box.
+function recoverRectangleFill(paths) {
+  const segments = paths.flatMap(path => path.segments);
+  if (segments.length < 3 || segments.some(s => s.kind !== 'L')) return null;
+  const first = segments.find(s => distance(s.p0, s.p1) > EPS);
+  if (!first) return null;
+  const origin = first.p0, length = distance(first.p0, first.p1);
+  const u = mul(sub(first.p1, first.p0), 1 / length), v = point(-u.y, u.x);
+  const project = p => point(dot(sub(p, origin), u), dot(sub(p, origin), v));
+  const local = segments.map(s => ({ a: project(s.p0), b: project(s.p1) }));
+  const pts = local.flatMap(s => [s.a, s.b]);
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const width = maxX - minX, height = maxY - minY;
+  const tolerance = Math.max(1e-6, Math.hypot(width, height) * 1e-7);
+  if (width <= tolerance || height <= tolerance) return null;
+  const near = (a, b) => Math.abs(a - b) <= tolerance;
+  const sides = new Set();
+  for (const { a, b } of local) {
+    if (distance(a, b) <= tolerance) continue;
+    if (near(a.y, minY) && near(b.y, minY)) sides.add('top');
+    else if (near(a.y, maxY) && near(b.y, maxY)) sides.add('bottom');
+    else if (near(a.x, minX) && near(b.x, minX)) sides.add('left');
+    else if (near(a.x, maxX) && near(b.x, maxX)) sides.add('right');
+    else return null;
+  }
+  if (sides.size < 3) return null;
+  const corners = [point(minX, minY), point(maxX, minY), point(maxX, maxY), point(minX, maxY)];
+  if (!corners.every(corner => pts.some(p => distance(p, corner) <= tolerance))) return null;
+  const world = corners.map(p => add(origin, add(mul(u, p.x), mul(v, p.y))));
+  return [{ start: { ...world[0] }, closed: true, segments: world.map((p, i) => line(p, world[(i + 1) % 4])) }];
+}
+
+function repairLegacyFill(item) {
+  if (item.type !== 'path') return false;
+  const existing = item.fillPaths?.length ? item.fillPaths : null;
+  // Explicit closed fill contours may contain intentional holes. Preserve them.
+  if ((existing || item.paths).some(path => path.closed)) return false;
+  const recovered = recoverRectangleFill(existing || item.paths) || (existing ? recoverRectangleFill(item.paths) : null);
+  if (!recovered) return false;
+  item.fillPaths = recovered;
+  return true;
+}
+
+// Rebuild connected runs. Deleted ranges never get an implicit closing stroke.
+function removePieces(item, removed) {
+  const result = clone(item);
+  if (!removed.length) return result;
+  repairLegacyFill(result);
+  if (!result.fillPaths && (result.style.fill !== 'none' || result.paths.some(p => p.closed))) result.fillPaths = clone(result.paths);
+  const paths = [];
+  item.paths.forEach((p, pi) => {
+    const relevant = removed.filter(r => r.pi === pi);
+    if (!relevant.length) { paths.push(clone(p)); return; }
+    const runs = [];
+    let run = null, gap = false;
+    for (let si = 0; si < p.segments.length; si++) {
+      const s = p.segments[si], ranges = relevant.filter(r => r.si === si).sort((a, b) => a.t0 - b.t0);
+      let t = 0;
+      const append = (lo, hi) => {
+        if (hi - lo < 1e-6) return;
+        const part = slice(s, lo, hi);
+        if (!run || gap || distance(run.segments.at(-1).p1, part.p0) > 1e-4) {
+          run = { start: { ...part.p0 }, segments: [], closed: false }; runs.push(run);
+        }
+        run.segments.push(part); gap = false;
+      };
+      for (const range of ranges) {
+        if (range.t0 > t) append(t, range.t0);
+        t = Math.max(t, range.t1); gap = true;
+      }
+      append(t, 1);
+    }
+    if (p.closed && runs.length > 1) {
+      const first = runs[0], last = runs.at(-1);
+      if (distance(last.segments.at(-1).p1, first.start) < 1e-5) {
+        first.start = { ...last.start }; first.segments = [...last.segments, ...first.segments]; runs.pop();
+      }
+    }
+    paths.push(...runs);
+  });
+  result.paths = paths;
+  return result;
+}
+
+function rectangle(x, y, w, h) {
+  return parsePath('M' + x + ' ' + y + 'h' + w + 'v' + h + 'h' + (-w) + 'Z');
+}
+function ellipse(cx, cy, rx, ry) {
+  return parsePath('M' + (cx + rx) + ' ' + cy + 'A' + rx + ' ' + ry + ' 0 1 0 ' + (cx - rx) + ' ' + cy + 'A' + rx + ' ' + ry + ' 0 1 0 ' + (cx + rx) + ' ' + cy + 'Z');
+}
+
+
+
+const NS = 'http://www.w3.org/2000/svg';
+const uid = () => 's' + crypto.randomUUID().replaceAll('-', '').slice(0, 12);
+const defaultStyle = () => ({ stroke: '#252b37', fill: 'none', strokeWidth: 1.5, opacity: 1, linecap: 'round', linejoin: 'round', dash: '', fillRule: 'nonzero' });
+const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const numeric = (el, name, fallback = 0) => {
+  if (!el.hasAttribute(name)) return fallback;
+  const animated = el[name]?.baseVal;
+  if (animated && typeof animated.value === 'number' && Number.isFinite(animated.value)) return animated.value;
+  const value = Number.parseFloat(el.getAttribute(name));
+  return Number.isFinite(value) ? value : fallback;
+};
+const cleanURLs = value => value.replace(/url\s*\(\s*(['"]?)(.*?)\1\s*\)/gi, (whole, quote, target) => target.trim().startsWith('#') ? 'url(' + target.trim() + ')' : 'none');
+function styleAttrs(style, { stroke, fill } = {}) {
+  return 'stroke="' + esc(stroke ?? style.stroke) + '" fill="' + esc(fill ?? style.fill) + '" stroke-width="' + style.strokeWidth +
+    '" opacity="' + style.opacity + '" stroke-linecap="' + esc(style.linecap) + '" stroke-linejoin="' + esc(style.linejoin) +
+    '" fill-rule="' + esc(style.fillRule || 'nonzero') + '" stroke-dasharray="' + esc(style.dash || 'none') + '"' +
+    ' stroke-opacity="' + (style.strokeOpacity ?? 1) + '" fill-opacity="' + (style.fillOpacity ?? 1) + '"' +
+    (style.vectorEffect ? ' vector-effect="' + esc(style.vectorEffect) + '"' : '');
+}
+function itemMarkup(item, exportMode = false) {
+  if (item.hidden && exportMode) return '';
+  const meta = exportMode ? '' : ' data-item-id="' + item.id + '"';
+  if (item.type === 'path') {
+    const fill = item.fillPaths ? '<path d="' + pathD(item.fillPaths) + '" ' + styleAttrs(item.style, { stroke: 'none' }) + '/>' : '';
+    return '<g' + meta + (item.hidden ? ' display="none"' : '') + '>' + fill +
+      '<path d="' + pathD(item.paths) + '" ' + styleAttrs(item.style, item.fillPaths ? { fill: 'none' } : {}) + '/></g>';
+  }
+  if (item.type === 'text') return '<text' + meta + ' x="' + item.x + '" y="' + item.y + '" font-family="' + esc(item.fontFamily || 'Arial, Microsoft YaHei, sans-serif') +
+    '" font-size="' + item.fontSize + '" ' + styleAttrs(item.style) + (item.hidden ? ' display="none"' : '') + '>' + esc(item.text) + '</text>';
+  return '<g' + meta + ' transform="matrix(' + item.matrix.join(' ') + ')"' + (item.hidden ? ' display="none"' : '') + '>' + item.markup + '</g>';
+}
+function exportSVG(doc) {
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="' + NS + '" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + doc.width + '" height="' + doc.height +
+    '" viewBox="0 0 ' + doc.width + ' ' + doc.height + '">\n' +
+    (doc.defs ? '<defs>' + doc.defs + '</defs>\n' : '') +
+    (doc.background !== 'transparent' ? '<rect width="100%" height="100%" fill="' + esc(doc.background) + '"/>\n' : '') +
+    doc.items.map(item => itemMarkup(item, true)).join('\n') + '\n</svg>';
+}
+function downloadFile(content, name, type) {
+  const url = URL.createObjectURL(content instanceof Blob ? content : new Blob([content], { type }));
+  const link = document.createElement('a');
+  link.href = url; link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function sanitize(root, keepStyles = false) {
+  root.querySelectorAll('script,foreignObject,iframe,object,embed,animate,animateMotion,animateTransform,set').forEach(el => el.remove());
+  for (const el of [root, ...root.querySelectorAll('*')]) {
+    for (const attr of [...el.attributes]) {
+      if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+      if (/href$/i.test(attr.name) && !/^(#|data:image\/(?:png|jpeg|gif|webp|svg\+xml);base64,)/i.test(attr.value)) el.removeAttribute(attr.name);
+      if (/url\s*\(/i.test(attr.value)) {
+        el.setAttribute(attr.name, cleanURLs(attr.value));
+      }
+    }
+  }
+  root.querySelectorAll('style').forEach(el => {
+    if (!keepStyles) el.remove();
+    else el.textContent = cleanURLs(el.textContent.replace(/@import[^;]+;?/gi, ''));
+  });
+}
+function pathsFromElement(el) {
+  const tag = el.localName.toLowerCase();
+  if (tag === 'path') return parsePath(el.getAttribute('d') || '');
+  if (tag === 'rect') {
+    const x = numeric(el, 'x'), y = numeric(el, 'y'), w = numeric(el, 'width'), h = numeric(el, 'height');
+    const rx = Math.min(w / 2, Math.max(0, numeric(el, 'rx', numeric(el, 'ry'))));
+    const ry = Math.min(h / 2, Math.max(0, numeric(el, 'ry', rx)));
+    if (!rx || !ry) return rectangle(x, y, w, h);
+    return parsePath('M' + (x + rx) + ' ' + y + 'H' + (x + w - rx) + 'A' + rx + ' ' + ry + ' 0 0 1 ' + (x + w) + ' ' + (y + ry) +
+      'V' + (y + h - ry) + 'A' + rx + ' ' + ry + ' 0 0 1 ' + (x + w - rx) + ' ' + (y + h) +
+      'H' + (x + rx) + 'A' + rx + ' ' + ry + ' 0 0 1 ' + x + ' ' + (y + h - ry) +
+      'V' + (y + ry) + 'A' + rx + ' ' + ry + ' 0 0 1 ' + (x + rx) + ' ' + y + 'Z');
+  }
+  if (tag === 'circle' || tag === 'ellipse') return ellipse(numeric(el, 'cx'), numeric(el, 'cy'), numeric(el, tag === 'circle' ? 'r' : 'rx'), numeric(el, tag === 'circle' ? 'r' : 'ry'));
+  if (tag === 'line') return parsePath('M' + numeric(el, 'x1') + ' ' + numeric(el, 'y1') + 'L' + numeric(el, 'x2') + ' ' + numeric(el, 'y2'));
+  if (tag === 'polygon' || tag === 'polyline') {
+    const nums = (el.getAttribute('points') || '').match(/[-+]?(?:\d*\.?\d+)(?:[eE][-+]?\d+)?/g) || [];
+    if (nums.length < 4) return [];
+    return parsePath('M' + nums.slice(0, 2).join(' ') + 'L' + nums.slice(2).join(' ') + (tag === 'polygon' ? 'Z' : ''));
+  }
+  return null;
+}
+async function importSVG(source, name = '未命名.svg') {
+  const parsed = new DOMParser().parseFromString(source, 'image/svg+xml');
+  if (parsed.querySelector('parsererror') || parsed.documentElement.localName !== 'svg') throw new Error('文件不是有效的 SVG。');
+  const svg = document.importNode(parsed.documentElement, true);
+  // Remove active/external content before inserting into the document.
+  sanitize(svg, true);
+  const host = document.createElement('div');
+  host.style.cssText = 'position:fixed;left:-100000px;top:0;pointer-events:none;contain:layout style;';
+  // Isolate imported styles from the editor's UI while resolving class-based SVG paint.
+  host.attachShadow({ mode: 'open' }).append(svg); document.body.append(host);
+  const vb = svg.viewBox.baseVal;
+  const width = vb.width || numeric(svg, 'width', 1000), height = vb.height || numeric(svg, 'height', 800);
+  const vx = vb.width ? vb.x : 0, vy = vb.height ? vb.y : 0;
+  if (width <= 0 || height <= 0 || width > 100000 || height > 100000) { host.remove(); throw new Error('画布尺寸须在 1 至 100000 之间。'); }
+  const items = [], warnings = [];
+  const rootMatrix = svg.getScreenCTM();
+  const origin = new DOMMatrix().translate(-vx, -vy).multiply(rootMatrix ? rootMatrix.inverse() : new DOMMatrix());
+  const getMatrix = el => origin.multiply(el.getScreenCTM() || new DOMMatrix());
+  const matrixArray = m => [m.a, m.b, m.c, m.d, m.e, m.f];
+  const definitions = [...svg.querySelectorAll('defs')].map(el => {
+    const copy = el.cloneNode(true), originals = [...el.querySelectorAll('*')], copies = [...copy.querySelectorAll('*')];
+    originals.forEach((original, i) => {
+      const css = getComputedStyle(original);
+      for (const property of ['fill', 'stroke', 'stroke-width', 'fill-opacity', 'stroke-opacity', 'stop-color', 'stop-opacity']) {
+        if (original.localName !== 'style') copies[i].style.setProperty(property, css.getPropertyValue(property));
+      }
+    });
+    sanitize(copy);
+    return copy.innerHTML;
+  }).join('');
+  function styleOf(el) {
+    const css = getComputedStyle(el);
+    let opacity = 1, ancestor = el;
+    while (ancestor && ancestor !== host) {
+      opacity *= Number.parseFloat(getComputedStyle(ancestor).opacity) || (getComputedStyle(ancestor).opacity === '0' ? 0 : 1);
+      ancestor = ancestor.parentElement;
+    }
+    const matrix = getMatrix(el), scale = Math.sqrt(Math.abs(matrix.a * matrix.d - matrix.b * matrix.c));
+    const paint = value => value.replace(/url\(["']?.*?#([^"')]+)["']?\)/g, 'url(#$1)');
+    return {
+      stroke: paint(css.stroke || 'none'), fill: paint(css.fill || 'none'), strokeWidth: (parseFloat(css.strokeWidth) || 0) * (css.vectorEffect === 'non-scaling-stroke' ? 1 : scale),
+      linecap: css.strokeLinecap, linejoin: css.strokeLinejoin, opacity,
+      strokeOpacity: Number(css.strokeOpacity), fillOpacity: Number(css.fillOpacity),
+      dash: css.strokeDasharray === 'none' ? '' : css.strokeDasharray.split(/[,\s]+/).map(n => (parseFloat(n) || 0) * scale).join(' '),
+      fillRule: css.fillRule, vectorEffect: css.vectorEffect === 'non-scaling-stroke' ? css.vectorEffect : ''
+    };
+  }
+  function preserved(el, label) {
+    const copy = el.cloneNode(true);
+    copy.removeAttribute('transform');
+    // Pin computed paint/font properties so removing ancestor groups doesn't change appearance.
+    const originals = [el, ...el.querySelectorAll('*')], copies = [copy, ...copy.querySelectorAll('*')];
+    originals.forEach((original, i) => {
+      const css = getComputedStyle(original);
+      for (const property of ['fill', 'stroke', 'stroke-width', 'fill-opacity', 'stroke-opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline']) copies[i].style.setProperty(property, css.getPropertyValue(property));
+    });
+    let box;
+    try { box = el.getBBox(); } catch { box = { x: 0, y: 0, width: 0, height: 0 }; }
+    const m = getMatrix(el);
+    items.push({ id: uid(), type: 'raw', name: label, markup: new XMLSerializer().serializeToString(copy), matrix: matrixArray(m), box: { x: box.x, y: box.y, width: box.width, height: box.height }, locked: false, hidden: false, style: styleOf(el) });
+  }
+  function visit(el) {
+    const tag = el.localName.toLowerCase();
+    if (['defs', 'style', 'title', 'desc', 'metadata', 'clippath', 'mask', 'pattern'].includes(tag)) return;
+    const css = getComputedStyle(el);
+    if (css.display === 'none' || css.visibility === 'hidden') return;
+    const special = css.clipPath !== 'none' || css.maskImage !== 'none' || css.filter !== 'none';
+    if (special && tag !== 'svg') { preserved(el, '效果图形（保留）'); warnings.push('带裁剪、蒙版或滤镜的图形作为整体保留'); return; }
+    if (tag === 'g' || tag === 'svg' || tag === 'a') { [...el.children].forEach(visit); return; }
+    try {
+      const paths = pathsFromElement(el);
+      if (paths === null) { preserved(el, tag === 'text' ? 'SVG 文本' : 'SVG ' + tag); return; }
+      if (!paths.length) return;
+      const style = styleOf(el);
+      // Mathcha exports its editor grid as an actual patterned rectangle. Keep it optional and locked.
+      const grid = tag === 'rect' && style.fill.startsWith('url(') && el.getAttribute('width') === '100%' && el.getAttribute('height') === '100%';
+      if (grid) { warnings.push('已略过 Mathcha 的编辑网格；可用编辑器网格显示'); return; }
+      items.push({ id: uid(), type: 'path', name: el.getAttribute('data-name') || el.getAttribute('aria-label') || ({ path: '路径', rect: '矩形', circle: '圆形', ellipse: '椭圆', line: '直线', polygon: '多边形', polyline: '折线' }[tag] || '路径') + ' ' + (items.length + 1),
+        paths: transformPaths(paths, getMatrix(el)), style, locked: false, hidden: false });
+    } catch (error) {
+      preserved(el, '保留图形'); warnings.push('部分路径无法展开，已保留原图形：' + error.message);
+    }
+  }
+  try { [...svg.children].forEach(visit); }
+  finally { host.remove(); }
+  return { doc: { version: 1, name, width, height, background: 'transparent', defs: definitions, items }, warnings: [...new Set(warnings)] };
+}
+function itemBounds(item) {
+  if (item.type === 'path') return pathsBounds([...(item.fillPaths || []), ...item.paths]);
+  if (item.type === 'text') {
+    const el = document.querySelector('[data-item-id="' + item.id + '"]');
+    if (el) { try { const b = el.getBBox(); return { x: b.x, y: b.y, width: b.width, height: b.height }; } catch { /* fall through */ } }
+    return { x: item.x, y: item.y - item.fontSize, width: [...item.text].length * item.fontSize * 0.7, height: item.fontSize * 1.2 };
+  }
+  const b = item.box, [a, bb, c, d, e, f] = item.matrix;
+  const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => point(a * x + c * y + e, bb * x + d * y + f));
+  const x = Math.min(...pts.map(p => p.x)), y = Math.min(...pts.map(p => p.y));
+  return { x, y, width: Math.max(...pts.map(p => p.x)) - x, height: Math.max(...pts.map(p => p.y)) - y };
+}
+function applyMatrix(item, matrix) {
+  if (item.type === 'path') {
+    item.paths = transformPaths(item.paths, matrix);
+    if (item.fillPaths) item.fillPaths = transformPaths(item.fillPaths, matrix);
+  } else if (item.type === 'text') {
+    const p = new DOMPoint(item.x, item.y).matrixTransform(matrix);
+    item.x = p.x; item.y = p.y;
+    item.fontSize *= Math.sqrt(Math.abs(matrix.a * matrix.d - matrix.b * matrix.c));
+  } else {
+    const m = matrix.multiply(new DOMMatrix(item.matrix));
+    item.matrix = [m.a, m.b, m.c, m.d, m.e, m.f];
+  }
+  return item;
+}
+
+function validateProject(value) {
+  if (value.version !== 1 || !Array.isArray(value.items) || !Number.isFinite(value.width) || !Number.isFinite(value.height) || value.width <= 0 || value.height <= 0 || value.width > 100000 || value.height > 100000) throw new Error('无效的项目文件。');
+  const finite = n => {
+    if (!Number.isFinite(n) || Math.abs(n) > 1e9) throw new Error('项目含有无效坐标。');
+    return n;
+  };
+  const p = v => ({ x: finite(v.x), y: finite(v.y) });
+  const paths = input => {
+    if (!Array.isArray(input)) throw new Error('无效的路径结构。');
+    return input.map(path => ({
+      start: p(path.start), closed: !!path.closed,
+      segments: path.segments.map(s => {
+        if (!['L', 'C'].includes(s.kind)) throw new Error('无效的路径段。');
+        return s.kind === 'C' ? { kind: 'C', p0: p(s.p0), c1: p(s.c1), c2: p(s.c2), p1: p(s.p1) } : { kind: 'L', p0: p(s.p0), p1: p(s.p1) };
+      })
+    }));
+  };
+  const paint = v => v === 'none' || typeof v === 'string' && (CSS.supports('color', v) || /^url\(#[^)]{1,200}\)$/.test(v)) ? v : 'none';
+  const cleanMarkup = source => {
+    const parsed = new DOMParser().parseFromString('<svg xmlns="' + NS + '" xmlns:xlink="http://www.w3.org/1999/xlink">' + (source || '') + '</svg>', 'image/svg+xml');
+    if (parsed.querySelector('parsererror')) throw new Error('项目包含无效 SVG 内容。');
+    sanitize(parsed.documentElement);
+    return parsed.documentElement.innerHTML;
+  };
+  const ids = new Set();
+  const items = value.items.map(original => {
+    if (!['path', 'text', 'raw'].includes(original.type)) throw new Error('未知的图形类型。');
+    const id = typeof original.id === 'string' && /^s[a-z0-9]{1,40}$/i.test(original.id) && !ids.has(original.id) ? original.id : uid();
+    ids.add(id);
+    const src = original.style || defaultStyle();
+    const style = {
+      ...defaultStyle(), stroke: paint(src.stroke), fill: paint(src.fill),
+      strokeWidth: Math.max(0, finite(src.strokeWidth)), opacity: Math.max(0, Math.min(1, finite(src.opacity))),
+      linecap: ['round', 'butt', 'square'].includes(src.linecap) ? src.linecap : 'round',
+      linejoin: ['round', 'miter', 'bevel'].includes(src.linejoin) ? src.linejoin : 'round',
+      dash: typeof src.dash === 'string' && /^[\d.,\s]+$/.test(src.dash) ? src.dash : '',
+      fillRule: src.fillRule === 'evenodd' ? 'evenodd' : 'nonzero',
+      strokeOpacity: Math.max(0, Math.min(1, finite(src.strokeOpacity ?? 1))),
+      fillOpacity: Math.max(0, Math.min(1, finite(src.fillOpacity ?? 1))),
+      vectorEffect: src.vectorEffect === 'non-scaling-stroke' ? src.vectorEffect : ''
+    };
+    const item = { id, type: original.type, name: String(original.name || '图形').slice(0, 200), style, hidden: !!original.hidden, locked: !!original.locked };
+    if (item.type === 'path') { item.paths = paths(original.paths); if (original.fillPaths) item.fillPaths = paths(original.fillPaths); }
+    else if (item.type === 'text') Object.assign(item, { x: finite(original.x), y: finite(original.y), text: String(original.text), fontSize: Math.max(1, finite(original.fontSize)), fontFamily: String(original.fontFamily || 'Arial, Microsoft YaHei, sans-serif') });
+    else {
+      if (!Array.isArray(original.matrix) || original.matrix.length !== 6) throw new Error('无效的变换矩阵。');
+      item.matrix = original.matrix.map(finite); item.markup = cleanMarkup(original.markup);
+      item.box = { x: finite(original.box.x), y: finite(original.box.y), width: finite(original.box.width), height: finite(original.box.height) };
+    }
+    return item;
+  });
+  return { version: 1, name: String(value.name || '未命名.svg').slice(0, 200), width: value.width, height: value.height, background: value.background === 'transparent' ? 'transparent' : paint(value.background), defs: cleanMarkup(value.defs), items };
+}
+
+
+
+// Fill belongs to a shape's area, even when the user selected one of its edges.
+// Stroke edits can still operate on an extracted piece in the editor.
+function appearanceTargets(items, selectedIds, pieces, property) {
+  const ids = new Set(selectedIds);
+  if (property === 'fill') for (const piece of pieces) ids.add(piece.itemId);
+  return items.filter(item => ids.has(item.id) && !item.locked && item.type !== 'raw');
+}
+
+function applyItemAppearance(item, property, value) {
+  if (property === 'fill') repairLegacyFill(item);
+  item.style[property] = value;
+  // The inspector exposes overall opacity. Explicitly choosing a paint should
+  // also reveal paint imported with a separate zero fill/stroke opacity.
+  if (property === 'fill' && value !== 'none') item.style.fillOpacity = 1;
+  if (property === 'stroke' && value !== 'none') item.style.strokeOpacity = 1;
+}
+
+function hasFillArea(item) {
+  if (item.type === 'text') return true;
+  if (item.type !== 'path') return false;
+  return (item.fillPaths || item.paths).some(path => {
+    const points = [path.start, ...path.segments.flatMap(s => s.kind === 'C' ? [s.c1, s.c2, s.p1] : [s.p1])];
+    const start = points[0], other = points.find(p => Math.hypot(p.x - start.x, p.y - start.y) > 1e-7);
+    if (!other) return false;
+    const dx = other.x - start.x, dy = other.y - start.y, length = Math.hypot(dx, dy);
+    return points.some(p => Math.abs(dx * (p.y - start.y) - dy * (p.x - start.x)) > 1e-7 * length);
+  });
+}
+
+// A selection can enclose a rectangle even when every source subpath is just
+// a line. Treat its nonzero selection bounds as an explicitly fillable region,
+// rather than requiring each selected object to have its own SVG fill area.
+function selectionFillPlan(items, selectedIds, pieces = []) {
+  const targets = appearanceTargets(items, selectedIds, pieces, 'fill');
+  if (!targets.length) return { mode: 'default', targets, bounds: null };
+  if (targets.some(hasFillArea)) return { mode: 'shape', targets, bounds: null };
+  const bounds = pieces.length
+    ? pathsBounds(pieces.map(p => ({ segments: [p.s] })))
+    : pathsBounds(targets.flatMap(item => [...(item.fillPaths || []), ...item.paths]));
+  const area = bounds && bounds.width > 1e-7 && bounds.height > 1e-7;
+  return { mode: area ? 'rectangle' : 'line', targets, bounds };
+}
+
+function createSelectionFill(plan, value, id) {
+  if (plan.mode !== 'rectangle') throw new Error('Selection does not enclose a rectangle');
+  const b = plan.bounds;
+  return {
+    id, type: 'path', name: '矩形填充', hidden: false, locked: false,
+    paths: rectangle(b.x, b.y, b.width, b.height),
+    style: { ...plan.targets[0].style, stroke: 'none', fill: value, fillOpacity: 1 }
+  };
+}
+
+function insertSelectionFill(items, plan, value, id) {
+  const region = createSelectionFill(plan, value, id);
+  const targetIds = new Set(plan.targets.map(item => item.id));
+  const insertAt = items.findIndex(item => targetIds.has(item.id));
+  if (insertAt < 0) throw new Error('Selected boundary is no longer in the document');
+  items.splice(insertAt, 0, region);
+  return region;
+}
+
+
+
+const $ = id => document.getElementById(id);
+const icons = {
+  folder: '<path d="M3 6h6l2 2h10v11H3z"/><path d="M3 8V5h6l2 2"/>',
+  download: '<path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 3.5 2.2c-.9.5-1.2 1-1.2 2.3M12 17h.01"/>',
+  map: '<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/>',
+  reload: '<path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/>',
+  layers: '<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  up: '<path d="m6 14 6-6 6 6"/>', down: '<path d="m6 10 6 6 6-6"/>',
+  spark: '<path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7z"/>',
+  undo: '<path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v3"/>',
+  redo: '<path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v3"/>',
+  partial: '<path d="M4 18 10 6l6 12M7 12h10" stroke-dasharray="2 3"/><path d="M7 12h10" stroke-width="2.5"/><rect x="5" y="10" width="4" height="4" fill="currentColor" stroke="none"/><rect x="15" y="10" width="4" height="4" fill="currentColor" stroke="none"/>',
+  grid: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M9 4v16m6-16v16M4 9h16M4 15h16"/>',
+  magnet: '<path d="M5 4v10a7 7 0 0 0 14 0V4h-5v10a2 2 0 0 1-4 0V4zM5 8h5m4 0h5"/>',
+  cursor: '<path d="m6 3 14 10-7 1-3 7z"/>',
+  nodes: '<path d="m5 17 5-10 9 10M10 7l8-3"/><rect x="3" y="15" width="4" height="4"/><rect x="8" y="5" width="4" height="4"/><rect x="17" y="15" width="4" height="4"/><circle cx="18" cy="4" r="2"/>',
+  line: '<path d="m5 19 14-14"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="5" r="1.5"/>',
+  pen: '<path d="m3 21 5-12 6-6 7 7-6 6zM8 9l7 7m-12 5 9-9"/><circle cx="13" cy="11" r="1.5"/>',
+  rect: '<rect x="4" y="5" width="16" height="14" rx="1"/>',
+  ellipse: '<ellipse cx="12" cy="12" rx="8.5" ry="7"/>',
+  pencil: '<path d="m4 17 12-12a2.1 2.1 0 0 1 3 3L7 20l-4 1zM14 7l3 3"/>',
+  text: '<path d="M4 4h16M12 4v16m-4 0h8M4 4v4m16-4v4"/>',
+  eraser: '<path d="m4 13 9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-8 8H9l-5-4a2 2 0 0 1 0-3zm5-5 9 9M13 20h9"/>',
+  hand: '<path d="M8 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-3a1.5 1.5 0 0 1 3 0v6c0 5-3 7-7 7-3 0-4-1-6-4l-4-6a1.7 1.7 0 0 1 3-2l2 2"/>',
+  fit: '<path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/><rect x="8" y="8" width="8" height="8"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  hidden: '<path d="m3 3 18 18M10 5h2c6.5 0 10 7 10 7a19 19 0 0 1-4 4M6 6a21 21 0 0 0-4 6s3.5 7 10 7c2 0 3.5-.6 5-1.5"/>',
+  lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/>',
+  unlock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 7.5-2M12 14v3"/>'
+};
+const icon = name => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + (icons[name] || icons.pen) + '</svg>';
+document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
+const toolNames = { select: '对象选择', partial: '局部选择', node: '节点编辑', line: '直线', polyline: '折线 / 路径', rect: '矩形', ellipse: '椭圆', pencil: '自由绘制', text: '文字', trim: '局部橡皮擦', hand: '平移' };
+const hints = { select: '拖动移动对象 · Shift 多选 · 拖动空白框选', partial: '悬停预览线段 · 点击选择 · Delete 删除', node: '拖动端点与控制柄 · 双击直线转为曲线', line: '拖动绘制直线 · Shift 约束为 45°', polyline: '点击添加节点 · Enter 完成 · 点击起点闭合', rect: '拖动绘制矩形 · Shift 绘制正方形', ellipse: '拖动绘制椭圆 · Shift 绘制正圆', pencil: '按住鼠标自由绘制', text: '点击画布添加文字', trim: '点击擦除交点之间的线段 · Ctrl+Z 撤销', hand: '拖动画布平移 · 滚轮缩放' };
+const storageKey = 'forthegold-svg-studio-v1';
+const S = {
+  doc: { version: 1, name: '未命名.svg', width: 1000, height: 800, background: 'transparent', defs: '', items: [] },
+  tool: 'partial', selection: new Set(), pieces: new Set(), hover: null, network: null,
+  zoom: 1, pan: point(0, 0), grid: true, snap: false, gridSize: 10, overlap: true, intersections: true, tolerance: 8,
+  style: defaultStyle(), undo: [], redo: [], drag: null, polyline: null, space: false, clipboard: null, textPoint: null
+};
+const canvas = $('canvas'), workspace = $('workspace');
+const hitContext = document.createElement('canvas').getContext('2d');
+const escapeHTML = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+const selectedItems = () => S.doc.items.filter(i => S.selection.has(i.id));
+const network = () => S.network ??= buildNetwork(S.doc.items);
+const selectedPieces = () => network().filter(p => S.pieces.has(p.key));
+const round = n => +n.toFixed(2);
+let toastTimer, saveTimer, paintHistory = null;
+function toast(message) {
+  $('toast').textContent = message; $('toast').classList.add('visible');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('visible'), 3400);
+}
+function autoSave() {
+  clearTimeout(saveTimer);
+  $('save-status').textContent = '正在保存…';
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(storageKey, JSON.stringify(S.doc)); $('save-status').textContent = '已在本机保存'; }
+    catch { $('save-status').textContent = '自动保存空间不足，请保存项目'; }
+  }, 300);
+}
+function snapshot() { return JSON.stringify(S.doc); }
+function remember(before) {
+  if (before === snapshot()) return false;
+  S.undo.push(before); if (S.undo.length > 80) S.undo.shift();
+  S.redo.length = 0; S.network = null; S.hover = null; autoSave(); return true;
+}
+function mutate(fn, message, coalesceKey = null) {
+  const before = snapshot();
+  fn();
+  const changed = before !== snapshot();
+  if (changed && coalesceKey && paintHistory?.key === coalesceKey && paintHistory.depth === S.undo.length && S.undo.at(-1) === paintHistory.before) {
+    S.redo.length = 0; S.network = null; S.hover = null; autoSave();
+  } else if (remember(before)) {
+    paintHistory = coalesceKey ? { key: coalesceKey, before, depth: S.undo.length } : null;
+  }
+  if (!coalesceKey) paintHistory = null;
+  if (changed && message) toast(message);
+  render();
+}
+function clearSelection() { S.selection.clear(); S.pieces.clear(); S.hover = null; }
+function restore(value) {
+  S.doc = JSON.parse(value); clearSelection(); S.network = null; S.polyline = null; S.drag = null; paintHistory = null;
+  render(); autoSave();
+}
+function undo() {
+  if (!S.undo.length) return;
+  S.redo.push(snapshot()); restore(S.undo.pop()); toast('已撤销');
+}
+function redo() {
+  if (!S.redo.length) return;
+  S.undo.push(snapshot()); restore(S.redo.pop()); toast('已重做');
+}
+function setTool(tool) {
+  if (S.drag) cancelDrag();
+  S.tool = tool; S.hover = null; S.polyline = null;
+  if (!['partial', 'trim'].includes(tool)) S.pieces.clear();
+  render();
+}
+function screenPoint(event) {
+  const box = canvas.getBoundingClientRect();
+  return point(event.clientX - box.left, event.clientY - box.top);
+}
+const worldPoint = p => point((p.x - S.pan.x) / S.zoom, (p.y - S.pan.y) / S.zoom);
+const snapped = p => S.snap ? point(Math.round(p.x / S.gridSize) * S.gridSize, Math.round(p.y / S.gridSize) * S.gridSize) : p;
+function constrain(start, p, square = false) {
+  const dx = p.x - start.x, dy = p.y - start.y;
+  if (square) { const m = Math.max(Math.abs(dx), Math.abs(dy)); return point(start.x + Math.sign(dx || 1) * m, start.y + Math.sign(dy || 1) * m); }
+  const angle = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI / 4, length = Math.hypot(dx, dy);
+  return point(start.x + Math.cos(angle) * length, start.y + Math.sin(angle) * length);
+}
+function unionBounds(items) {
+  const boxes = items.map(itemBounds).filter(Boolean);
+  if (!boxes.length) return null;
+  const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
+  return { x, y, width: Math.max(...boxes.map(b => b.x + b.width)) - x, height: Math.max(...boxes.map(b => b.y + b.height)) - y };
+}
+function fit(page = false) {
+  const box = page ? null : unionBounds(S.doc.items.filter(i => !i.hidden));
+  const b = box || { x: 0, y: 0, width: S.doc.width, height: S.doc.height };
+  const width = workspace.clientWidth, height = workspace.clientHeight;
+  const left = 85, right = 35, top = 60, bottom = 90;
+  S.zoom = Math.max(0.01, Math.min(6, (width - left - right) / Math.max(80, b.width), (height - top - bottom) / Math.max(80, b.height)));
+  S.pan = point(left + (width - left - right - b.width * S.zoom) / 2 - b.x * S.zoom, top + (height - top - bottom - b.height * S.zoom) / 2 - b.y * S.zoom);
+  renderView(); renderOverlay();
+}
+function zoomTo(zoom, anchor = point(workspace.clientWidth / 2, workspace.clientHeight / 2)) {
+  const p = worldPoint(anchor); S.zoom = Math.max(0.01, Math.min(32, zoom));
+  S.pan = sub(anchor, point(p.x * S.zoom, p.y * S.zoom)); renderView(); renderOverlay();
+}
+function renderView() {
+  $('viewport').setAttribute('transform', 'translate(' + S.pan.x + ' ' + S.pan.y + ') scale(' + S.zoom + ')');
+  $('zoom-value').textContent = Math.round(S.zoom * 100) + '%';
+}
+function renderScene() {
+  $('editor-defs').innerHTML = '<pattern id="editor-grid" width="' + S.gridSize + '" height="' + S.gridSize + '" patternUnits="userSpaceOnUse"><path d="M ' + S.gridSize + ' 0 L 0 0 0 ' + S.gridSize + '" fill="none" stroke="#c8d0d9" stroke-opacity=".6" stroke-width="' + (0.5 / Math.max(0.4, S.zoom)) + '"/></pattern>' + S.doc.defs;
+  $('paper').setAttribute('width', S.doc.width); $('paper').setAttribute('height', S.doc.height);
+  $('paper').setAttribute('fill', S.doc.background === 'transparent' ? '#ffffff' : S.doc.background);
+  $('paper-grid').setAttribute('width', S.doc.width); $('paper-grid').setAttribute('height', S.doc.height);
+  $('paper-grid').style.display = S.grid ? '' : 'none';
+  $('drawing').innerHTML = S.doc.items.map(i => itemMarkup(i)).join('');
+  $('canvas-dimensions').textContent = S.doc.width + ' × ' + S.doc.height;
+}
+const overlayPath = (d, color = '#07936d', width = 2.5, dash = '') => '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + width + '" vector-effect="non-scaling-stroke"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const dotMarkup = (p, radius = 3, color = '#069571', fill = '#ffffff') => '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (radius / S.zoom) + '" fill="' + fill + '" stroke="' + color + '" stroke-width="1.4" vector-effect="non-scaling-stroke"/>';
+function selectionHandles(box) {
+  return [
+    ['nw', box.x, box.y], ['n', box.x + box.width / 2, box.y], ['ne', box.x + box.width, box.y],
+    ['e', box.x + box.width, box.y + box.height / 2], ['se', box.x + box.width, box.y + box.height],
+    ['s', box.x + box.width / 2, box.y + box.height], ['sw', box.x, box.y + box.height], ['w', box.x, box.y + box.height / 2]
+  ].map(([name, x, y]) => ({ name, p: point(x, y) }));
+}
+function nodesOf(item) {
+  const nodes = [];
+  if (item.type !== 'path') return nodes;
+  item.paths.forEach((path, pi) => {
+    if (!path.segments.length) return;
+    nodes.push({ id: item.id, pi, si: 0, field: 'p0', p: path.segments[0].p0 });
+    path.segments.forEach((s, si) => {
+      if (!(path.closed && si === path.segments.length - 1)) nodes.push({ id: item.id, pi, si, field: 'p1', p: s.p1 });
+      if (s.kind === 'C') {
+        nodes.push({ id: item.id, pi, si, field: 'c1', p: s.c1 });
+        nodes.push({ id: item.id, pi, si, field: 'c2', p: s.c2 });
+      }
+    });
+  });
+  return nodes;
+}
+function renderOverlay() {
+  let output = '';
+  if (['partial', 'trim'].includes(S.tool)) {
+    if (S.intersections) {
+      const counts = new Map();
+      for (const part of network()) for (const p of [part.s.p0, part.s.p1]) {
+        const key = Math.round(p.x * 1000) + ',' + Math.round(p.y * 1000);
+        const value = counts.get(key) || { p, n: 0 }; value.n++; counts.set(key, value);
+      }
+      for (const { p, n } of counts.values()) if (n > 2) output += dotMarkup(p, 2.3, '#8cb6a9', '#eef8f3');
+    }
+    for (const part of selectedPieces()) {
+      output += overlayPath(segmentD(part.s), '#07936d', 3.5);
+      output += dotMarkup(part.s.p0, 3.5) + dotMarkup(part.s.p1, 3.5);
+    }
+    if (S.hover && !S.pieces.has(S.hover.key)) {
+      for (const hover of partsFor(S.hover)) {
+        output += overlayPath(segmentD(hover.s), S.tool === 'trim' ? '#dc615b' : '#16ac83', 3.5);
+        output += dotMarkup(hover.s.p0, 3.5, S.tool === 'trim' ? '#dc615b' : '#16ac83') + dotMarkup(hover.s.p1, 3.5, S.tool === 'trim' ? '#dc615b' : '#16ac83');
+      }
+    }
+  }
+  const selected = selectedItems().filter(i => !i.hidden);
+  if (S.tool === 'node') {
+    for (const item of selected) {
+      if (item.type !== 'path') continue;
+      output += overlayPath(pathD(item.paths), '#08956f', 1.25);
+      for (const path of item.paths) for (const seg of path.segments) if (seg.kind === 'C') {
+        output += overlayPath('M' + seg.p0.x + ' ' + seg.p0.y + 'L' + seg.c1.x + ' ' + seg.c1.y + 'M' + seg.p1.x + ' ' + seg.p1.y + 'L' + seg.c2.x + ' ' + seg.c2.y, '#8bbcaf', 1);
+      }
+      for (const node of nodesOf(item)) {
+        if (node.field.startsWith('c')) output += dotMarkup(node.p, 3.5, '#29a88a', '#e4f5ef');
+        else output += '<rect x="' + (node.p.x - 3.5 / S.zoom) + '" y="' + (node.p.y - 3.5 / S.zoom) + '" width="' + 7 / S.zoom + '" height="' + 7 / S.zoom + '" fill="#ffffff" stroke="#078c69" stroke-width="1.3" vector-effect="non-scaling-stroke"/>';
+      }
+    }
+  } else if (selected.length && !S.pieces.size) {
+    const b = unionBounds(selected), padding = 3 / S.zoom;
+    if (b) {
+      output += '<rect x="' + (b.x - padding) + '" y="' + (b.y - padding) + '" width="' + (b.width + padding * 2) + '" height="' + (b.height + padding * 2) + '" stroke="#159a79" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/>';
+      if (S.tool === 'select') for (const h of selectionHandles(b)) output += '<rect x="' + (h.p.x - 3 / S.zoom) + '" y="' + (h.p.y - 3 / S.zoom) + '" width="' + 6 / S.zoom + '" height="' + 6 / S.zoom + '" stroke="#159a79" fill="white" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+    }
+  }
+  if (S.drag?.type === 'marquee') {
+    const a = S.drag.start, b = S.drag.current;
+    output += '<rect x="' + Math.min(a.x, b.x) + '" y="' + Math.min(a.y, b.y) + '" width="' + Math.abs(a.x - b.x) + '" height="' + Math.abs(a.y - b.y) + '" fill="#07936d" fill-opacity=".07" stroke="#07936d" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>';
+  }
+  if (S.drag?.type === 'draw' && S.drag.preview) output += overlayPath(pathD(S.drag.preview), '#07936d', S.style.strokeWidth * S.zoom);
+  if (S.polyline) {
+    const points = [...S.polyline.points, ...(S.polyline.cursor ? [S.polyline.cursor] : [])];
+    output += overlayPath('M' + points.map(p => p.x + ' ' + p.y).join('L'), '#07936d', 1.5);
+    for (const p of S.polyline.points) output += dotMarkup(p, 3);
+  }
+  $('overlay').innerHTML = output;
+}
+function renderLayers() {
+  $('item-count').textContent = S.doc.items.length + ' 个对象';
+  const partialIds = new Set(selectedPieces().map(p => p.itemId));
+  $('layers').innerHTML = S.doc.items.length ? [...S.doc.items].reverse().map(item =>
+    '<div class="layer' + (S.selection.has(item.id) || partialIds.has(item.id) ? ' selected' : '') + (item.hidden ? ' is-hidden' : '') + '" data-layer-id="' + item.id + '" role="button" tabindex="0" aria-label="选择 ' + escapeHTML(item.name) + '">' +
+    icon(item.type === 'text' ? 'text' : item.type === 'raw' ? 'layers' : 'pen') + '<span class="layer-name">' + escapeHTML(item.name) + '</span>' +
+    '<button class="icon-button' + (item.hidden ? ' is-on' : '') + '" data-layer-action="visibility" title="' + (item.hidden ? '显示' : '隐藏') + '" aria-label="' + (item.hidden ? '显示' : '隐藏') + ' ' + escapeHTML(item.name) + '">' + icon(item.hidden ? 'hidden' : 'eye') + '</button>' +
+    '<button class="icon-button' + (item.locked ? ' is-on' : '') + '" data-layer-action="lock" title="' + (item.locked ? '解锁' : '锁定') + '" aria-label="' + (item.locked ? '解锁' : '锁定') + ' ' + escapeHTML(item.name) + '">' + icon(item.locked ? 'lock' : 'unlock') + '</button></div>').join('') : '<div class="empty-layer">画布准备好了<br>选一个工具开始绘制</div>';
+}
+function setInput(id, value) {
+  if (document.activeElement !== $(id)) $(id).value = value ?? '';
+}
+function renderInspector() {
+  const partial = selectedPieces(), selected = selectedItems();
+  const count = partial.length || selected.length, local = partial.length > 0;
+  $('selection-title').textContent = count ? local ? '已选局部线段' : selected.length === 1 ? selected[0].name : '已选多个对象' : ['partial', 'trim'].includes(S.tool) ? '选择一段线条' : '选择或绘制对象';
+  $('selection-count').textContent = count;
+  $('selection-description').textContent = local ? '已选 ' + count + ' 段边界。删除、拖动或分离这些局部；其他边界会保留。' : selected.length ? '拖动移动，使用属性调整外观。切换到节点工具可编辑路径。' : '在任意边界上点击，单独选中两个交点之间的部分。';
+  $('selection-icon').innerHTML = icon(local || S.tool === 'partial' ? 'partial' : 'cursor');
+  $('delete-label').textContent = local || S.tool === 'partial' ? '删除所选线段' : '删除所选对象';
+  $('delete-btn').disabled = !count;
+  $('extract-btn').disabled = !local; $('duplicate-btn').disabled = !selected.length;
+  const target = local ? S.doc.items.find(i => i.id === partial[0].itemId) : selected[0];
+  const style = target?.style || S.style;
+  $('appearance-section').querySelectorAll('input,select,button').forEach(el => el.disabled = target?.type === 'raw');
+  const fillPlan = selectionFillPlan(S.doc.items, S.selection, partial);
+  const lineOnly = fillPlan.mode === 'line';
+  for (const id of ['fill-color', 'fill-text', 'no-fill']) $(id).disabled = target?.type === 'raw' || lineOnly;
+  $('fill-scope-note').hidden = !local && !lineOnly && fillPlan.mode !== 'rectangle';
+  $('fill-scope-note').textContent = lineOnly ? '选框的宽度或高度为零。请再选中另一侧边界，形成有宽度和高度的区域。' : fillPlan.mode === 'rectangle' ? '选择颜色即可填满当前选框的矩形区域。色块可独立编辑，边界线会保留。' : '填充应用到线段所属的完整图形；描边仍可单独修改所选线段。';
+  $('appearance-note').textContent = target?.type === 'raw' ? '保留对象 · 整体变换' : target ? local ? '应用到所选线段' : '应用到所选对象' : '新建图形';
+  setInput('stroke-text', style.stroke); setInput('fill-text', style.fill);
+  const toHex = value => {
+    if (/^#[\da-f]{6}$/i.test(value)) return value;
+    const match = value.match(/^rgb\((\d+)[, ]+\s*(\d+)[, ]+\s*(\d+)\)$/);
+    return match ? '#' + match.slice(1).map(n => (+n).toString(16).padStart(2, '0')).join('') : null;
+  };
+  const strokeHex = toHex(style.stroke), fillHex = toHex(style.fill);
+  if (strokeHex) setInput('stroke-color', strokeHex);
+  if (fillHex) setInput('fill-color', fillHex);
+  setInput('stroke-width', round(style.strokeWidth)); setInput('opacity', Math.round(style.opacity * 100));
+  setInput('dash', style.dash); setInput('linecap', style.linecap);
+  const b = local ? pathsBounds(partial.map(p => ({ segments: [p.s] }))) : unionBounds(selected);
+  for (const [id, field] of [['pos-x', 'x'], ['pos-y', 'y'], ['size-w', 'width'], ['size-h', 'height']]) {
+    $(id).disabled = !b; setInput(id, b ? round(b[field]) : '');
+  }
+  const text = selected.length === 1 && selected[0].type === 'text' ? selected[0] : null;
+  $('text-fields').hidden = !text;
+  if (text) { setInput('text-content', text.text); setInput('font-size', text.fontSize); }
+  setInput('doc-width', S.doc.width); setInput('doc-height', S.doc.height);
+  setInput('background', S.doc.background);
+  $('rotate-btn').disabled = !selected.length && !local;
+}
+function render() {
+  $('filename').value = S.doc.name;
+  document.title = S.doc.name + ' · ForTheGold SVG 编辑器';
+  renderView(); renderScene(); renderOverlay(); renderLayers(); renderInspector();
+  document.querySelectorAll('[data-tool]').forEach(el => { el.classList.toggle('active', el.dataset.tool === S.tool); el.setAttribute('aria-pressed', String(el.dataset.tool === S.tool)); });
+  document.querySelectorAll('[data-mode]').forEach(el => el.classList.toggle('active', el.dataset.mode === S.tool));
+  $('tool-name').textContent = toolNames[S.tool]; $('hint-text').textContent = hints[S.tool];
+  $('grid-btn').classList.toggle('active', S.grid); $('snap-btn').classList.toggle('active', S.snap);
+  $('grid-btn').setAttribute('aria-pressed', S.grid); $('snap-btn').setAttribute('aria-pressed', S.snap);
+  $('undo-btn').disabled = !S.undo.length; $('redo-btn').disabled = !S.redo.length;
+  canvas.style.cursor = S.space || S.tool === 'hand' ? 'grab' : ['select', 'partial', 'node'].includes(S.tool) ? 'default' : 'crosshair';
+  const count = S.pieces.size || S.selection.size;
+  $('status').textContent = count ? '已选择 ' + count + (S.pieces.size ? ' 段线条' : ' 个对象') : S.doc.items.length + ' 个对象 · ' + toolNames[S.tool];
+}
+
+function hitPiece(p) {
+  let best = null, bestDistance = Infinity;
+  for (const piece of network()) {
+    const item = S.doc.items.find(i => i.id === piece.itemId);
+    const d = nearest(piece.s, p).distance * S.zoom;
+    const tolerance = Math.max(S.tolerance, item.style.strokeWidth * S.zoom / 2 + 2);
+    if (d <= tolerance && d <= bestDistance + 0.01) { best = piece; bestDistance = d; }
+  }
+  return best;
+}
+function hitObject(p) {
+  for (let index = S.doc.items.length - 1; index >= 0; index--) {
+    const item = S.doc.items[index];
+    if (item.hidden || item.locked) continue;
+    if (item.type === 'path') {
+      if (item.style.stroke !== 'none' && item.paths.some(path => path.segments.some(s => nearest(s, p).distance * S.zoom <= Math.max(S.tolerance, item.style.strokeWidth * S.zoom / 2 + 2)))) return item;
+      if (item.style.fill !== 'none' && hitContext.isPointInPath(new Path2D(pathD(item.fillPaths || item.paths)), p.x, p.y, item.style.fillRule || 'nonzero')) return item;
+    } else {
+      const b = itemBounds(item);
+      if (b && p.x >= b.x && p.x <= b.x + b.width && p.y >= b.y && p.y <= b.y + b.height) return item;
+    }
+  }
+  return null;
+}
+function partsFor(piece) {
+  const all = network(), result = new Map();
+  for (const part of connectedRun(piece, all)) {
+    const group = S.overlap ? coincidentPieces(part, all) : [part];
+    for (const other of group) for (const connected of connectedRun(other, all)) result.set(connected.key, connected);
+  }
+  return [...result.values()];
+}
+function deleteParts(parts) {
+  const grouped = new Map();
+  for (const p of parts) { if (!grouped.has(p.itemId)) grouped.set(p.itemId, []); grouped.get(p.itemId).push(p); }
+  S.doc.items = S.doc.items.map(item => grouped.has(item.id) ? removePieces(item, grouped.get(item.id)) : item).filter(item => item.type !== 'path' || item.paths.length || (item.fillPaths && item.style.fill !== 'none'));
+  S.network = null;
+}
+function deleteSelection() {
+  if (!S.pieces.size && !S.selection.size) return;
+  const parts = selectedPieces(), local = parts.length > 0;
+  mutate(() => {
+    if (local) deleteParts(parts);
+    else S.doc.items = S.doc.items.filter(i => !S.selection.has(i.id) || i.locked);
+    clearSelection();
+  }, local ? '已删除所选边界 · Ctrl+Z 撤销' : '已删除对象');
+}
+function extractParts(parts = selectedPieces()) {
+  if (!parts.length) return [];
+  const originals = new Map(S.doc.items.map(i => [i.id, i]));
+  const created = [];
+  for (const part of parts) {
+    const source = originals.get(part.itemId);
+    created.push({ id: uid(), type: 'path', name: source.name + ' · 局部', style: { ...source.style, fill: 'none' }, hidden: false, locked: false,
+      paths: [{ start: { ...part.s.p0 }, segments: [clone(part.s)], closed: false }] });
+  }
+  deleteParts(parts); S.doc.items.push(...created);
+  S.pieces.clear(); S.selection = new Set(created.map(i => i.id)); S.tool = 'select'; S.hover = null;
+  return created;
+}
+function duplicate() {
+  if (!S.selection.size && !S.pieces.size) return;
+  mutate(() => {
+    if (S.pieces.size) extractParts();
+    const items = selectedItems().map(item => {
+      const copy = clone(item); copy.id = uid(); copy.name += ' 副本'; copy.locked = false;
+      return applyMatrix(copy, new DOMMatrix().translate(15, 15));
+    });
+    S.doc.items.push(...items); S.selection = new Set(items.map(i => i.id));
+  }, '已复制对象');
+}
+function selectLayer(id, shift = false) {
+  const item = S.doc.items.find(i => i.id === id);
+  if (!item || item.locked) return;
+  if (S.tool !== 'node') S.tool = 'select';
+  S.pieces.clear();
+  if (!shift) S.selection.clear();
+  if (shift && S.selection.has(id)) S.selection.delete(id); else S.selection.add(id);
+  render();
+}
+function styleChange(key, value, coalesceKey = null) {
+  const hasSelection = S.pieces.size || S.selection.size;
+  if (!hasSelection) { S.style[key] = value; renderInspector(); return; }
+  const fillPlan = key === 'fill' ? selectionFillPlan(S.doc.items, S.selection, selectedPieces()) : null;
+  const fillRectangle = fillPlan?.mode === 'rectangle' && value !== 'none';
+  mutate(() => {
+    if (fillRectangle) {
+      const region = insertSelectionFill(S.doc.items, fillPlan, value, uid());
+      clearSelection(); S.selection.add(region.id); S.tool = 'select';
+      S.style[key] = value;
+      return;
+    }
+    if (S.pieces.size && key !== 'fill') extractParts();
+    const targets = appearanceTargets(S.doc.items, S.selection, selectedPieces(), key);
+    for (const item of targets) applyItemAppearance(item, key, value);
+    S.style[key] = value;
+  }, fillRectangle ? '已填充选框矩形，色块可独立编辑' : null, coalesceKey);
+}
+function addPath(paths, name) {
+  const item = { id: uid(), type: 'path', name, paths, style: clone(S.style), locked: false, hidden: false };
+  S.doc.items.push(item); clearSelection(); S.selection.add(item.id); return item;
+}
+function finishPolyline(closed = false) {
+  const draft = S.polyline;
+  if (!draft || draft.points.length < 2) { S.polyline = null; renderOverlay(); return; }
+  const segments = draft.points.slice(1).map((p, i) => line(draft.points[i], p));
+  if (closed) segments.push(line(draft.points.at(-1), draft.points[0]));
+  mutate(() => {
+    addPath([{ start: { ...draft.points[0] }, segments, closed }], '路径 ' + (S.doc.items.length + 1));
+    S.polyline = null;
+  });
+}
+function moveNode(node, p) {
+  const item = S.doc.items.find(i => i.id === node.id), path = item.paths[node.pi], s = path.segments[node.si];
+  if (node.field.startsWith('c')) { s[node.field] = { ...p }; return; }
+  const old = { ...s[node.field] }, delta = sub(p, old);
+  const moveEndpoint = (segment, field, control) => {
+    segment[field] = { ...p };
+    if (segment.kind === 'C') segment[control] = add(segment[control], delta);
+  };
+  if (node.field === 'p0') {
+    moveEndpoint(s, 'p0', 'c1'); path.start = { ...p };
+    if (path.closed) moveEndpoint(path.segments.at(-1), 'p1', 'c2');
+  } else {
+    moveEndpoint(s, 'p1', 'c2');
+    if (node.si + 1 < path.segments.length) moveEndpoint(path.segments[node.si + 1], 'p0', 'c1');
+    else if (path.closed) { moveEndpoint(path.segments[0], 'p0', 'c1'); path.start = { ...p }; }
+  }
+}
+function cancelDrag() {
+  if (S.drag?.before) S.doc = JSON.parse(S.drag.before);
+  S.drag = null; S.network = null; S.hover = null;
+  render();
+}
+
+canvas.addEventListener('pointerdown', event => {
+  if (event.button > 1) return;
+  canvas.focus(); event.preventDefault(); canvas.setPointerCapture(event.pointerId);
+  const screen = screenPoint(event), p = worldPoint(screen), snap = snapped(p);
+  if (event.button === 1 || S.space || S.tool === 'hand') {
+    S.drag = { type: 'pan', screen, pan: { ...S.pan } }; canvas.style.cursor = 'grabbing'; return;
+  }
+  if (S.tool === 'polyline') {
+    if (!S.polyline) S.polyline = { points: [snap], cursor: snap };
+    else if (S.polyline.points.length > 2 && distance(p, S.polyline.points[0]) * S.zoom < 9) finishPolyline(true);
+    else {
+      const previous = S.polyline.points.at(-1), next = event.shiftKey ? constrain(previous, snap) : snap;
+      if (distance(previous, next) > 0.1) S.polyline.points.push(next);
+    }
+    renderOverlay(); return;
+  }
+  if (S.tool === 'text') {
+    S.textPoint = snap; $('new-text').value = ''; $('text-dialog').showModal(); $('new-text').focus(); return;
+  }
+  if (['line', 'rect', 'ellipse', 'pencil'].includes(S.tool)) {
+    S.drag = { type: 'draw', start: snap, current: snap, points: [snap], preview: null }; return;
+  }
+  if (S.tool === 'node') {
+    let best = null, dd = 9 / S.zoom;
+    for (const item of selectedItems()) for (const node of nodesOf(item)) {
+      const d = distance(node.p, p); if (d < dd) { best = node; dd = d; }
+    }
+    if (best) { S.drag = { type: 'node', node: clone(best), before: snapshot(), start: p }; return; }
+  }
+  if (S.tool === 'select' && S.selection.size) {
+    const b = unionBounds(selectedItems());
+    const handle = b && selectionHandles(b).find(h => distance(h.p, p) * S.zoom < 7);
+    if (handle) { S.drag = { type: 'scale', handle: handle.name, box: b, before: snapshot(), start: p }; return; }
+  }
+  if (['partial', 'trim'].includes(S.tool)) {
+    const part = hitPiece(p);
+    if (part) {
+      const parts = partsFor(part);
+      if (S.tool === 'trim') {
+        mutate(() => { deleteParts(parts); clearSelection(); }, '已擦除局部边界'); return;
+      }
+      S.selection.clear();
+      if (event.shiftKey) {
+        const remove = parts.every(i => S.pieces.has(i.key));
+        for (const i of parts) { if (remove) S.pieces.delete(i.key); else S.pieces.add(i.key); }
+      } else if (!S.pieces.has(part.key)) { S.pieces = new Set(parts.map(i => i.key)); }
+      S.drag = { type: 'partial', start: snap, screen, before: snapshot(), parts: clone(selectedPieces()), started: false };
+      render(); return;
+    }
+  } else {
+    const item = hitObject(p);
+    if (item) {
+      S.pieces.clear();
+      if (event.shiftKey) { if (S.selection.has(item.id)) S.selection.delete(item.id); else S.selection.add(item.id); }
+      else if (!S.selection.has(item.id)) S.selection = new Set([item.id]);
+      if (S.tool === 'select') S.drag = { type: 'move', start: snap, screen, before: snapshot(), ids: [...S.selection], started: false };
+      render(); return;
+    }
+  }
+  if (!event.shiftKey) clearSelection();
+  S.drag = { type: 'marquee', start: p, current: p, shift: event.shiftKey };
+  render();
+});
+canvas.addEventListener('pointermove', event => {
+  const screen = screenPoint(event), p = worldPoint(screen), snap = snapped(p);
+  $('pointer-position').textContent = 'X ' + round(p.x) + '　Y ' + round(p.y);
+  if (S.polyline) { S.polyline.cursor = event.shiftKey ? constrain(S.polyline.points.at(-1), snap) : snap; renderOverlay(); return; }
+  const drag = S.drag;
+  if (!drag) {
+    if (['partial', 'trim'].includes(S.tool)) {
+      const hit = hitPiece(p);
+      if (hit?.key !== S.hover?.key) { S.hover = hit; renderOverlay(); }
+      canvas.style.cursor = hit ? S.tool === 'trim' ? 'crosshair' : 'pointer' : 'default';
+    }
+    return;
+  }
+  if (drag.type === 'pan') { S.pan = add(drag.pan, sub(screen, drag.screen)); renderView(); return; }
+  if (drag.type === 'marquee') { drag.current = p; renderOverlay(); return; }
+  if (drag.type === 'draw') {
+    const current = event.shiftKey ? constrain(drag.start, snap, ['rect', 'ellipse'].includes(S.tool)) : snap;
+    drag.current = current;
+    const x = Math.min(current.x, drag.start.x), y = Math.min(current.y, drag.start.y), w = Math.abs(current.x - drag.start.x), h = Math.abs(current.y - drag.start.y);
+    if (S.tool === 'line') drag.preview = [{ start: drag.start, segments: [line(drag.start, current)], closed: false }];
+    if (S.tool === 'rect') drag.preview = rectangle(x, y, w, h);
+    if (S.tool === 'ellipse' && w > 0 && h > 0) drag.preview = ellipse(x + w / 2, y + h / 2, w / 2, h / 2);
+    if (S.tool === 'pencil' && distance(current, drag.points.at(-1)) * S.zoom > 2) {
+      drag.points.push(current); drag.preview = [{ start: drag.points[0], segments: drag.points.slice(1).map((p, i) => line(drag.points[i], p)), closed: false }];
+    }
+    renderOverlay(); return;
+  }
+  if (drag.type === 'partial') {
+    if (!drag.started && distance(screen, drag.screen) > 4) {
+      drag.started = true; extractParts(drag.parts); drag.base = clone(S.doc.items); drag.ids = [...S.selection];
+    }
+    if (!drag.started) return;
+    const delta = sub(snap, drag.start), matrix = new DOMMatrix().translate(delta.x, delta.y);
+    S.doc.items = clone(drag.base).map(i => drag.ids.includes(i.id) ? applyMatrix(i, matrix) : i);
+    renderScene(); renderOverlay(); renderInspector(); return;
+  }
+  if (drag.type === 'move') {
+    if (!drag.started && distance(screen, drag.screen) < 3) return;
+    drag.started = true;
+    let delta = sub(snap, drag.start);
+    if (event.shiftKey) delta = Math.abs(delta.x) > Math.abs(delta.y) ? point(delta.x, 0) : point(0, delta.y);
+    const matrix = new DOMMatrix().translate(delta.x, delta.y);
+    S.doc.items = JSON.parse(drag.before).items.map(item => drag.ids.includes(item.id) && !item.locked ? applyMatrix(item, matrix) : item);
+  }
+  if (drag.type === 'node') {
+    S.doc = JSON.parse(drag.before);
+    moveNode(drag.node, snap);
+  }
+  if (drag.type === 'scale') {
+    const b = drag.box, name = drag.handle;
+    const anchor = point(name.includes('w') ? b.x + b.width : name.includes('e') ? b.x : b.x + b.width / 2, name.includes('n') ? b.y + b.height : name.includes('s') ? b.y : b.y + b.height / 2);
+    let sx = /[we]/.test(name) && b.width > 1e-7 ? (snap.x - anchor.x) / (drag.start.x - anchor.x) : 1;
+    let sy = /[ns]/.test(name) && b.height > 1e-7 ? (snap.y - anchor.y) / (drag.start.y - anchor.y) : 1;
+    if (event.shiftKey) { const v = Math.abs(sx - 1) > Math.abs(sy - 1) ? sx : sy; sx = v; sy = v; }
+    sx = Math.abs(sx) < 0.001 ? 0.001 : sx; sy = Math.abs(sy) < 0.001 ? 0.001 : sy;
+    const matrix = new DOMMatrix().translate(anchor.x, anchor.y).scale(sx, sy).translate(-anchor.x, -anchor.y);
+    S.doc.items = JSON.parse(drag.before).items.map(item => S.selection.has(item.id) && !item.locked ? applyMatrix(item, matrix) : item);
+  }
+  renderScene(); renderOverlay(); renderInspector();
+});
+canvas.addEventListener('pointerup', event => {
+  const drag = S.drag;
+  if (!drag) return;
+  S.drag = null;
+  if (drag.type === 'draw') {
+    if (drag.preview && distance(drag.start, drag.current) * S.zoom > 2 || S.tool === 'pencil' && drag.points.length > 2) {
+      mutate(() => addPath(drag.preview, toolNames[S.tool] + ' ' + (S.doc.items.length + 1)));
+    }
+  } else if (drag.type === 'marquee') {
+    const a = drag.start, b = drag.current, minX = Math.min(a.x, b.x), maxX = Math.max(a.x, b.x), minY = Math.min(a.y, b.y), maxY = Math.max(a.y, b.y);
+    const inside = p => p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY;
+    if (distance(a, b) * S.zoom > 3) {
+      if (['partial', 'trim'].includes(S.tool)) {
+        for (const part of network()) if ([0, 0.25, 0.5, 0.75, 1].every(t => inside(at(part.s, t)))) {
+          for (const duplicate of partsFor(part)) S.pieces.add(duplicate.key);
+        }
+      } else for (const item of S.doc.items) {
+        if (item.hidden || item.locked) continue;
+        const box = itemBounds(item);
+        if (box && inside(point(box.x, box.y)) && inside(point(box.x + box.width, box.y + box.height))) S.selection.add(item.id);
+      }
+    }
+  } else if (drag.before) remember(drag.before);
+  render();
+  try { canvas.releasePointerCapture(event.pointerId); } catch { /* capture may already have been released */ }
+});
+canvas.addEventListener('pointercancel', cancelDrag);
+canvas.addEventListener('lostpointercapture', () => { if (S.drag) cancelDrag(); });
+canvas.addEventListener('pointerleave', () => { if (!S.drag) { S.hover = null; renderOverlay(); } });
+canvas.addEventListener('wheel', event => {
+  event.preventDefault();
+  if (event.shiftKey && !event.ctrlKey) { S.pan.x -= event.deltaY; S.pan.y -= event.deltaX; renderView(); }
+  else zoomTo(S.zoom * Math.exp(-event.deltaY * 0.0015), screenPoint(event));
+}, { passive: false });
+canvas.addEventListener('dblclick', event => {
+  if (S.tool === 'polyline') { finishPolyline(); return; }
+  const p = worldPoint(screenPoint(event)), item = hitObject(p);
+  if (!item || item.type !== 'path') return;
+  if (S.tool !== 'node') { S.tool = 'node'; S.selection = new Set([item.id]); S.pieces.clear(); render(); return; }
+  let best = null, d = S.tolerance / S.zoom;
+  item.paths.forEach((path, pi) => path.segments.forEach((s, si) => {
+    const found = nearest(s, p);
+    if (found.distance < d) { best = { pi, si, s }; d = found.distance; }
+  }));
+  if (best?.s.kind === 'L') mutate(() => {
+    const s = best.s;
+    item.paths[best.pi].segments[best.si] = cubic(s.p0, at(s, 1 / 3), at(s, 2 / 3), s.p1);
+  }, '已转为贝塞尔曲线，可拖动控制柄弯曲');
+});
+
+async function loadDocument(source, name, isProject = false, recordHistory = true) {
+  try {
+    let result;
+    if (isProject) {
+      const project = validateProject(JSON.parse(source));
+      result = { doc: project, warnings: [] };
+    } else result = await importSVG(source, name);
+    const repaired = result.doc.items.filter(item => repairLegacyFill(item)).length;
+    if (repaired) result.warnings.push('已恢复 ' + repaired + ' 个矩形的完整填充轮廓');
+    const before = snapshot();
+    S.doc = result.doc; clearSelection(); S.network = null; S.polyline = null;
+    if (recordHistory) remember(before); else { S.undo.length = 0; S.redo.length = 0; }
+    render(); fit(); autoSave();
+    toast(result.warnings.length ? result.warnings.join('；') : '已打开 ' + S.doc.name);
+    return true;
+  } catch (error) { toast('打开失败：' + error.message); return false; }
+}
+async function loadExample(recordHistory = true) {
+  try {
+    const response = { ok: true, text: async () => "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0\" y=\"0\" width=\"702\" height=\"1723\" style=\"\r\n        width:702px;\r\n        height:1723px;\r\n        background: #FFF;\r\n        fill: none;\r\n\">\r\n        \u003csvg xmlns=\"http://www.w3.org/2000/svg\">\u003cg>\u003cdefs>\u003cpattern id=\".6355340900485156\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\">\u003cpath d=\"M 10 0 L 0 0 0 10\" fill=\"none\" stroke=\"lightgray\" stroke-width=\"0.5\"/>\u003c/pattern>\u003c/defs>\u003crect width=\"100%\" height=\"100%\" fill=\"url(#.6355340900485156)\" stroke=\"lightgray\" stroke-width=\"0.5\"/>\u003c/g>\u003c/svg>\r\n        \r\n        \u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"role-diagram-draw-area\" style=\"overflow: visible;\">\u003cg class=\"shapes-region\" style=\"stroke: black; fill: none;\">\u003cg class=\"composite-shape\">\u003cpath class=\"real\" d=\" M20,700 L670,700 L670,970 L20,970 Z\" style=\"stroke-width: 1; stroke: rgb(0, 0, 0); fill: none; fill-opacity: 1;\"/>\u003c/g>\u003cg class=\"composite-shape\">\u003cpath class=\"real\" d=\" M320,970 L370,970 L370,1170 L320,1170 Z\" style=\"stroke-width: 1; stroke: rgb(0, 0, 0); fill: none; fill-opacity: 1;\"/>\u003c/g>\u003cg class=\"composite-shape\">\u003cpath class=\"real\" d=\" M300,695 L325,695 L325,700 L300,700 Z\" style=\"stroke-width: 1; stroke: rgb(0, 0, 0); fill: none; fill-opacity: 1;\"/>\u003c/g>\u003cg class=\"composite-shape\">\u003cpath class=\"real\" d=\" M365,695 L390,695 L390,700 L365,700 Z\" style=\"stroke-width: 1; stroke: rgb(0, 0, 0); fill: none; fill-opacity: 1;\"/>\u003c/g>\u003cg class=\"composite-shape\">\u003cpath class=\"real\" d=\" M210,425 L480,425 L480,695 L210,695 Z\" style=\"stroke-width: 1; stroke: rgb(0, 0, 0); fill: none; fill-opacity: 1;\"/>\u003c/g>\u003cg class=\"composite-shape\">\u003cpath class=\"real\" d=\" M255,155 C255,105.29 295.29,65 345,65 C394.71,65 435,105.29 435,155 C435,204.71 394.71,245 345,245 C295.29,245 255,204.71 255,155 Z\" style=\"stroke-width: 1; stroke: rgb(0, 0, 0); fill: none; fill-opacity: 1;\"/>\u003c/g>\u003cg class=\"composite-shape\">\u003cpath class=\"real\" d=\" M310,225 L380,225 L380,425 L310,425 Z\" style=\"stroke-width: 1; stroke: rgb(0, 0, 0); fill: none; fill-opacity: 1;\"/>\u003c/g>\u003cg/>\u003c/g>\u003c!-- react-empty: 2137 -->\u003cg/>\u003cg/>\u003cg/>\u003c/svg>\r\n        \u003csvg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"700\" height=\"1721\" style=\"width:700px;height:1721px;font-family:Asana-Math, Asana;background:#FFF;\">\u003c/svg>\r\n\u003c/svg>\r\n" };
+    if (!response.ok) throw new Error('示例文件不可用');
+    await loadDocument(await response.text(), 'Map.svg', false, recordHistory);
+  } catch (error) { toast(error.message + '，请通过“打开 SVG”导入文件。'); }
+}
+function saveProject() {
+  const name = S.doc.name.replace(/\.(svg|ftgsvg|json)$/i, '') + '.ftgsvg';
+  downloadFile(JSON.stringify(S.doc, null, 2), name, 'application/json'); toast('项目文件已导出');
+}
+function saveSVG() {
+  downloadFile(exportSVG(S.doc), S.doc.name.replace(/\.(svg|ftgsvg|json)$/i, '') + '.svg', 'image/svg+xml');
+  toast('SVG 已导出，不包含辅助网格与选择标记');
+}
+async function savePNG() {
+  if (S.doc.width * S.doc.height > 40000000) { toast('画布过大，请缩小到 4000 万像素以内再导出 PNG。'); return; }
+  try {
+    const url = URL.createObjectURL(new Blob([exportSVG(S.doc)], { type: 'image/svg+xml' }));
+    const img = new Image();
+    await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+    const output = document.createElement('canvas'); output.width = Math.ceil(S.doc.width); output.height = Math.ceil(S.doc.height);
+    output.getContext('2d').drawImage(img, 0, 0, output.width, output.height);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise(resolve => output.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('没有生成图像');
+    downloadFile(blob, S.doc.name.replace(/\.(svg|ftgsvg|json)$/i, '') + '.png', 'image/png'); toast('PNG 已导出');
+  } catch { toast('PNG 导出失败，请先导出 SVG。'); }
+}
+function reorder(direction) {
+  if (!S.selection.size) return;
+  mutate(() => {
+    const items = S.doc.items;
+    if (direction > 0) {
+      for (let i = items.length - 2; i >= 0; i--) if (S.selection.has(items[i].id) && !S.selection.has(items[i + 1].id)) [items[i], items[i + 1]] = [items[i + 1], items[i]];
+    } else for (let i = 1; i < items.length; i++) if (S.selection.has(items[i].id) && !S.selection.has(items[i - 1].id)) [items[i], items[i - 1]] = [items[i - 1], items[i]];
+  });
+}
+function transformSelection(field, value) {
+  if (!Number.isFinite(value)) return;
+  mutate(() => {
+    if (S.pieces.size) extractParts();
+    const items = selectedItems(), b = unionBounds(items);
+    if (!b) return;
+    let matrix;
+    if (field === 'x') matrix = new DOMMatrix().translate(value - b.x, 0);
+    if (field === 'y') matrix = new DOMMatrix().translate(0, value - b.y);
+    if (field === 'width' || field === 'height') {
+      if (value <= 0 || b[field] < 1e-7) return;
+      const sx = field === 'width' ? value / b.width : 1, sy = field === 'height' ? value / b.height : 1;
+      matrix = new DOMMatrix().translate(b.x, b.y).scale(sx, sy).translate(-b.x, -b.y);
+    }
+    if (matrix) items.filter(i => !i.locked).forEach(i => applyMatrix(i, matrix));
+  });
+}
+function rotateSelection() {
+  mutate(() => {
+    if (S.pieces.size) extractParts();
+    const items = selectedItems(), b = unionBounds(items);
+    if (!b) return;
+    // Native text is converted to a preserved SVG object so rotation stays exact.
+    for (const item of items) if (item.type === 'text') {
+      const markup = itemMarkup(item, true), box = itemBounds(item);
+      Object.assign(item, { type: 'raw', markup, matrix: [1, 0, 0, 1, 0, 0], box });
+    }
+    const cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+    const matrix = new DOMMatrix().translate(cx, cy).rotate(90).translate(-cx, -cy);
+    items.filter(i => !i.locked).forEach(i => applyMatrix(i, matrix));
+  });
+}
+
+document.querySelectorAll('[data-tool]').forEach(el => el.addEventListener('click', () => setTool(el.dataset.tool)));
+document.querySelectorAll('[data-mode]').forEach(el => el.addEventListener('click', () => setTool(el.dataset.mode)));
+document.querySelectorAll('[data-close-dialog]').forEach(el => el.addEventListener('click', () => $(el.dataset.closeDialog).close()));
+$('undo-btn').onclick = undo; $('redo-btn').onclick = redo;
+$('delete-btn').onclick = deleteSelection;
+$('extract-btn').onclick = () => mutate(() => extractParts(), '线段已分离为独立对象');
+$('duplicate-btn').onclick = duplicate;
+$('grid-btn').onclick = () => { S.grid = !S.grid; render(); };
+$('snap-btn').onclick = () => { S.snap = !S.snap; render(); };
+$('grid-size').onchange = event => { S.gridSize = Math.max(1, Math.min(200, Number(event.target.value) || 10)); renderScene(); };
+$('overlap-check').onchange = event => {
+  S.overlap = event.target.checked;
+  if (S.overlap) { for (const p of selectedPieces()) for (const other of partsFor(p)) S.pieces.add(other.key); }
+  render();
+};
+$('intersections-check').onchange = event => { S.intersections = event.target.checked; renderOverlay(); };
+$('hit-tolerance').oninput = event => { S.tolerance = Number(event.target.value); $('tolerance-value').textContent = S.tolerance + ' px'; };
+$('zoom-in').onclick = () => zoomTo(S.zoom * 1.25);
+$('zoom-out').onclick = () => zoomTo(S.zoom / 1.25);
+$('zoom-value').onclick = () => zoomTo(1);
+$('fit-btn').onclick = () => fit();
+$('help-btn').onclick = $('demo-btn').onclick = () => $('help-dialog').showModal();
+$('dismiss-hint').onclick = () => $('canvas-hint').hidden = true;
+$('up-btn').onclick = () => reorder(1); $('down-btn').onclick = () => reorder(-1);
+$('rotate-btn').onclick = rotateSelection;
+$('open-btn').onclick = () => $('file-input').click();
+$('example-btn').onclick = () => loadExample();
+$('file-input').onchange = async event => {
+  const file = event.target.files[0];
+  if (file) await loadDocument(await file.text(), file.name, !file.name.toLowerCase().endsWith('.svg'));
+  event.target.value = '';
+};
+$('filename').onchange = event => mutate(() => S.doc.name = event.target.value.trim() || '未命名.svg');
+$('export-btn').onclick = saveSVG; $('save-btn').onclick = saveProject; $('png-btn').onclick = savePNG;
+$('new-btn').onclick = () => $('new-dialog').showModal();
+$('confirm-new').onclick = () => {
+  const width = Number($('new-width').value), height = Number($('new-height').value);
+  if (![width, height].every(n => n >= 1 && n <= 100000)) { toast('尺寸须在 1 至 100000 之间'); return; }
+  mutate(() => { S.doc = { version: 1, name: '未命名.svg', width, height, background: 'transparent', defs: '', items: [] }; clearSelection(); S.tool = 'select'; });
+  $('new-dialog').close(); fit(true);
+};
+$('confirm-text').onclick = () => {
+  const text = $('new-text').value.trim();
+  if (!text) return;
+  mutate(() => {
+    const item = { id: uid(), type: 'text', name: text.slice(0, 15), text, x: S.textPoint.x, y: S.textPoint.y, fontSize: 24, fontFamily: 'Arial, Microsoft YaHei, sans-serif', style: { ...clone(S.style), stroke: 'none', fill: S.style.fill === 'none' ? S.style.stroke === 'none' ? '#252b37' : S.style.stroke : S.style.fill }, locked: false, hidden: false };
+    S.doc.items.push(item); clearSelection(); S.selection.add(item.id); S.tool = 'select';
+  });
+  $('text-dialog').close();
+};
+$('new-text').onkeydown = event => { if (event.key === 'Enter') $('confirm-text').click(); };
+$('text-content').onchange = event => mutate(() => { for (const item of selectedItems()) if (item.type === 'text') { item.text = event.target.value; item.name = item.text.slice(0, 15); } });
+$('font-size').onchange = event => {
+  const n = Number(event.target.value);
+  if (n > 0 && n <= 500) mutate(() => { for (const item of selectedItems()) if (item.type === 'text') item.fontSize = n; });
+};
+for (const [id, key] of [['stroke-color', 'stroke'], ['fill-color', 'fill'], ['stroke-text', 'stroke'], ['fill-text', 'fill']]) {
+  const updatePaint = event => {
+  const value = event.target.value.trim();
+  if (value !== 'none' && !CSS.supports('color', value) && !/^url\(#[^)]{1,200}\)$/.test(value)) { toast('请输入有效颜色，例如 #252b37 或 none'); renderInspector(); return; }
+    styleChange(key, value, event.target.type === 'color' ? id : null);
+  };
+  $(id).onchange = event => { updatePaint(event); paintHistory = null; };
+  if ($(id).type === 'color') {
+    $(id).oninput = updatePaint;
+    $(id).onblur = () => { paintHistory = null; };
+    $(id).onclick = event => {
+      paintHistory = null;
+      // The color input retains the last color while the paint is "none".
+      // Clicking that swatch must reactivate it even if the picker value
+      // doesn't change and the browser emits no input/change event.
+      if ($(key + '-text').value === 'none') updatePaint(event);
+    };
+  }
+}
+$('no-fill').onclick = () => styleChange('fill', 'none'); $('no-stroke').onclick = () => styleChange('stroke', 'none');
+$('stroke-width').onchange = event => styleChange('strokeWidth', Math.max(0, Math.min(200, Number(event.target.value) || 0)));
+$('opacity').onchange = event => styleChange('opacity', Math.max(0, Math.min(1, Number(event.target.value) / 100)));
+$('dash').onchange = event => styleChange('dash', event.target.value);
+$('linecap').onchange = event => styleChange('linecap', event.target.value);
+for (const [id, field] of [['pos-x', 'x'], ['pos-y', 'y'], ['size-w', 'width'], ['size-h', 'height']]) $(id).onchange = event => transformSelection(field, Number(event.target.value));
+for (const [id, field] of [['doc-width', 'width'], ['doc-height', 'height']]) $(id).onchange = event => {
+  const n = Number(event.target.value);
+  if (n >= 1 && n <= 100000) mutate(() => S.doc[field] = n); else { toast('尺寸须在 1 至 100000 之间'); renderInspector(); }
+};
+$('background').onchange = event => mutate(() => S.doc.background = event.target.value);
+$('layers').addEventListener('click', event => {
+  const row = event.target.closest('[data-layer-id]');
+  if (!row) return;
+  const id = row.dataset.layerId, action = event.target.closest('[data-layer-action]')?.dataset.layerAction;
+  if (action) mutate(() => {
+    const item = S.doc.items.find(i => i.id === id);
+    if (action === 'visibility') item.hidden = !item.hidden; else item.locked = !item.locked;
+    if (item.hidden || item.locked) { S.selection.delete(id); S.pieces.clear(); }
+  });
+  else selectLayer(id, event.shiftKey);
+});
+$('layers').addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') { const row = event.target.closest('[data-layer-id]'); if (row && !event.target.closest('button')) { event.preventDefault(); selectLayer(row.dataset.layerId, event.shiftKey); } }
+});
+let dragDepth = 0;
+workspace.addEventListener('dragenter', event => { if (event.dataTransfer.types.includes('Files')) { event.preventDefault(); dragDepth++; $('dropzone').classList.add('visible'); } });
+workspace.addEventListener('dragover', event => event.preventDefault());
+workspace.addEventListener('dragleave', () => { if (--dragDepth <= 0) $('dropzone').classList.remove('visible'); });
+workspace.addEventListener('drop', async event => {
+  event.preventDefault(); dragDepth = 0; $('dropzone').classList.remove('visible');
+  const file = event.dataTransfer.files[0];
+  if (file) await loadDocument(await file.text(), file.name, !file.name.toLowerCase().endsWith('.svg'));
+});
+
+document.addEventListener('keydown', event => {
+  const ctrl = event.ctrlKey || event.metaKey, key = event.key.toLowerCase();
+  if (ctrl && key === 's' && !document.querySelector('dialog[open]')) { event.preventDefault(); event.shiftKey ? saveSVG() : saveProject(); return; }
+  if (event.target.closest('input,textarea,select') || document.querySelector('dialog[open]')) return;
+  if (ctrl && key === 'z') { event.preventDefault(); event.shiftKey ? redo() : undo(); return; }
+  if (ctrl && key === 'y') { event.preventDefault(); redo(); return; }
+  if (ctrl && key === 's') { event.preventDefault(); event.shiftKey ? saveSVG() : saveProject(); return; }
+  if (ctrl && key === 'o') { event.preventDefault(); $('file-input').click(); return; }
+  if (ctrl && key === 'a') {
+    event.preventDefault(); clearSelection();
+    if (['partial', 'trim'].includes(S.tool)) S.pieces = new Set(network().map(p => p.key));
+    else S.selection = new Set(S.doc.items.filter(i => !i.hidden && !i.locked).map(i => i.id));
+    render(); return;
+  }
+  if (ctrl && key === 'd') { event.preventDefault(); duplicate(); return; }
+  if (ctrl && (key === 'c' || key === 'x')) {
+    event.preventDefault();
+    if (S.pieces.size) {
+      S.clipboard = selectedPieces().map(p => ({ id: uid(), type: 'path', name: '局部副本', paths: [{ start: clone(p.s.p0), segments: [clone(p.s)], closed: false }], style: { ...clone(S.doc.items.find(i => i.id === p.itemId).style), fill: 'none' }, locked: false, hidden: false }));
+    } else S.clipboard = clone(selectedItems());
+    if (key === 'x') deleteSelection(); else if (S.clipboard.length) toast('已复制到编辑器剪贴板');
+    return;
+  }
+  if (ctrl && key === 'v' && S.clipboard?.length) {
+    event.preventDefault(); mutate(() => {
+      const copies = clone(S.clipboard).map(i => { i.id = uid(); i.locked = false; return applyMatrix(i, new DOMMatrix().translate(15, 15)); });
+      S.doc.items.push(...copies); clearSelection(); S.selection = new Set(copies.map(i => i.id)); S.tool = 'select';
+    }); return;
+  }
+  if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); deleteSelection(); return; }
+  if (event.key === 'Escape') { if (S.drag) cancelDrag(); S.polyline = null; clearSelection(); render(); return; }
+  if (event.key === 'Enter' && S.polyline) { event.preventDefault(); finishPolyline(); return; }
+  if (event.code === 'Space') { event.preventDefault(); S.space = true; canvas.style.cursor = 'grab'; return; }
+  if (event.key.startsWith('Arrow') && (S.selection.size || S.pieces.size)) {
+    event.preventDefault();
+    const step = event.shiftKey ? 10 : 1;
+    mutate(() => {
+      if (S.pieces.size) extractParts();
+      const matrix = new DOMMatrix().translate(event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0, event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0);
+      selectedItems().filter(i => !i.locked).forEach(i => applyMatrix(i, matrix));
+    }); return;
+  }
+  if (ctrl || event.altKey) return;
+  const shortcuts = { v: 'select', a: 'partial', n: 'node', l: 'line', p: 'polyline', r: 'rect', o: 'ellipse', b: 'pencil', t: 'text', e: 'trim', h: 'hand' };
+  if (shortcuts[key]) { event.preventDefault(); setTool(shortcuts[key]); }
+  else if (key === 'f') { event.preventDefault(); fit(event.shiftKey); }
+  else if (key === 'g') { event.preventDefault(); if (event.shiftKey) S.snap = !S.snap; else S.grid = !S.grid; render(); }
+  else if (key === '=' || key === '+') zoomTo(S.zoom * 1.25);
+  else if (key === '-') zoomTo(S.zoom / 1.25);
+  else if (key === '?') $('help-dialog').showModal();
+});
+document.addEventListener('keyup', event => { if (event.code === 'Space') { S.space = false; canvas.style.cursor = S.tool === 'hand' ? 'grab' : 'default'; } });
+window.addEventListener('blur', () => { S.space = false; if (S.drag) cancelDrag(); });
+new ResizeObserver(() => { renderView(); renderOverlay(); }).observe(workspace);
+// Read-only diagnostics are useful for inspecting a running local editor.
+Object.defineProperty(window, 'svgEditorState', { get: () => clone({ doc: S.doc, tool: S.tool, selectedIds: [...S.selection], selectedPieces: selectedPieces(), pieces: network(), zoom: S.zoom, pan: S.pan, undoCount: S.undo.length }) });
+
+render();
+try {
+  const cached = localStorage.getItem(storageKey);
+  if (!cached || !await loadDocument(cached, '恢复的项目.ftgsvg', true, false)) await loadExample(false);
+} catch { await loadExample(false); }
+
+</script>
+</body>
+</html>

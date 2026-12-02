@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>ForTheGold · SVG 编辑器</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="brand-mark">F<span>G</span></span><span>ForTheGold <small>SVG STUDIO</small></span></div>
+    <div class="document-title"><input id="filename" aria-label="文档名称" value="Map.svg" spellcheck="false"><span class="local-tag">本地编辑</span></div>
+    <div class="header-actions">
+      <button id="new-btn" class="quiet">新建</button>
+      <button id="open-btn" class="quiet"><span data-icon="folder"></span>打开 SVG</button>
+      <button id="save-btn" class="quiet" title="保存可继续编辑的项目 · Ctrl+S">保存项目</button>
+      <button id="export-btn" class="primary"><span data-icon="download"></span>导出 SVG</button>
+      <button id="help-btn" class="icon-button" title="使用说明 · ? " aria-label="使用说明"><span data-icon="help"></span></button>
+    </div>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="panel-heading"><span>文档</span><span class="muted">SVG</span></div>
+      <button id="example-btn" class="example-card"><span class="file-icon" data-icon="map"></span><span><strong>Map.svg</strong><small>你的地图 · 原始示例</small></span><span data-icon="reload"></span></button>
+      <div class="sidebar-label">工作区 <span id="item-count">0 个对象</span></div>
+      <div class="layer-toolbar"><span data-icon="layers"></span><strong>对象图层</strong><button id="up-btn" class="icon-button" title="上移一层" aria-label="上移一层"><span data-icon="up"></span></button><button id="down-btn" class="icon-button" title="下移一层" aria-label="下移一层"><span data-icon="down"></span></button></div>
+      <div id="layers" class="layers" aria-label="对象图层"></div>
+      <div class="sidebar-bottom">
+        <div class="tip-title"><span data-icon="spark"></span>交点之间，自由编辑</div>
+        <p>用局部选择工具点中一小段边界，按 <kbd>Delete</kbd> 打通空间。</p>
+        <button id="demo-btn" class="text-button">查看操作提示 <span data-icon="help"></span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="contextbar">
+        <div class="history-buttons"><button id="undo-btn" class="icon-button" title="撤销 · Ctrl+Z" aria-label="撤销"><span data-icon="undo"></span></button><button id="redo-btn" class="icon-button" title="重做 · Ctrl+Shift+Z" aria-label="重做"><span data-icon="redo"></span></button></div>
+        <span class="divider"></span>
+        <div class="mode-switch" role="group" aria-label="选择模式"><button data-mode="select">对象选择 <kbd>V</kbd></button><button data-mode="partial" class="active"><span data-icon="partial"></span>局部选择 <kbd>A</kbd></button></div>
+        <span class="context-spacer"></span>
+        <button id="grid-btn" class="toggle active" title="显示网格 · G"><span data-icon="grid"></span><span>网格</span></button>
+        <button id="snap-btn" class="toggle" title="吸附到网格 · Shift+G"><span data-icon="magnet"></span><span>吸附</span></button>
+      </div>
+      <div class="workspace" id="workspace">
+        <svg id="canvas" aria-label="SVG 编辑画布" tabindex="0" xmlns="http://www.w3.org/2000/svg">
+          <defs id="editor-defs"></defs>
+          <g id="viewport">
+            <rect id="paper" x="0" y="0" fill="#fff"></rect>
+            <rect id="paper-grid" x="0" y="0" fill="url(#editor-grid)"></rect>
+            <g id="drawing"></g>
+            <g id="overlay" fill="none"></g>
+          </g>
+        </svg>
+        <div class="toolrail" role="toolbar" aria-label="绘图工具">
+          <button data-tool="select" title="对象选择 · V" aria-label="对象选择"><span data-icon="cursor"></span></button>
+          <button data-tool="partial" title="局部选择 · A" aria-label="局部选择"><span data-icon="partial"></span></button>
+          <button data-tool="node" title="节点编辑 · N" aria-label="节点编辑"><span data-icon="nodes"></span></button>
+          <span class="tool-separator"></span>
+          <button data-tool="line" title="直线 · L" aria-label="直线"><span data-icon="line"></span></button>
+          <button data-tool="polyline" title="折线 / 路径 · P" aria-label="折线"><span data-icon="pen"></span></button>
+          <button data-tool="rect" title="矩形 · R" aria-label="矩形"><span data-icon="rect"></span></button>
+          <button data-tool="ellipse" title="椭圆 · O" aria-label="椭圆"><span data-icon="ellipse"></span></button>
+          <button data-tool="pencil" title="自由绘制 · B" aria-label="自由绘制"><span data-icon="pencil"></span></button>
+          <button data-tool="text" title="文字 · T" aria-label="文字"><span data-icon="text"></span></button>
+          <span class="tool-separator"></span>
+          <button data-tool="trim" title="局部橡皮擦 · E" aria-label="局部橡皮擦"><span data-icon="eraser"></span></button>
+          <button data-tool="hand" title="平移 · H / 按住空格" aria-label="平移"><span data-icon="hand"></span></button>
+        </div>
+        <div class="canvas-badge"><span id="tool-name">局部选择</span><span id="canvas-dimensions"></span></div>
+        <div id="canvas-hint" class="canvas-hint"><span data-icon="partial"></span><span id="hint-text">悬停预览线段 · 点击选择 · Delete 删除</span><button id="dismiss-hint" aria-label="关闭提示">×</button></div>
+        <div class="zoom-controls"><button id="zoom-out" title="缩小" aria-label="缩小">−</button><button id="zoom-value" title="恢复 100%">100%</button><button id="zoom-in" title="放大" aria-label="放大">+</button><span></span><button id="fit-btn" title="适合内容 · F" aria-label="适合内容"><span data-icon="fit"></span></button></div>
+        <div id="dropzone" class="dropzone">释放以打开 SVG 或项目文件</div>
+      </div>
+      <footer class="statusbar"><span id="status">就绪</span><span id="pointer-position">X 0　Y 0</span><span id="save-status">本地自动保存</span></footer>
+    </main>
+    <aside class="inspector">
+      <div class="inspector-tabs"><span class="active">属性</span><button id="png-btn">导出 PNG</button></div>
+      <section class="selection-section">
+        <div class="eyebrow">当前选择</div>
+        <div class="selection-title"><span data-icon="partial" id="selection-icon"></span><strong id="selection-title">选择一段线条</strong><span id="selection-count">0</span></div>
+        <p id="selection-description">在任意边界上点击，单独选中两个交点之间的部分。</p>
+        <button id="delete-btn" class="delete-button" disabled><span data-icon="eraser"></span><span id="delete-label">删除所选线段</span><kbd>Del</kbd></button>
+        <div class="two-actions"><button id="extract-btn" disabled title="把所选线段分离成独立对象">分离线段</button><button id="duplicate-btn" disabled title="复制所选对象 · Ctrl+D">复制对象</button></div>
+      </section>
+      <section>
+        <div class="section-heading">局部编辑 <span class="feature-tag">FLASH STYLE</span></div>
+        <label class="check-row"><input id="overlap-check" type="checkbox" checked><span>同时选择重合线段</span><span class="info-dot" title="公共边可能来自两个图形。开启后删除时会一并清除，避免残留。">i</span></label>
+        <label class="check-row"><input id="intersections-check" type="checkbox" checked><span>显示交点</span></label>
+        <div class="tolerance-row"><label for="hit-tolerance">拾取范围</label><input id="hit-tolerance" type="range" min="3" max="20" value="8"><span id="tolerance-value">8 px</span></div>
+      </section>
+      <section id="appearance-section">
+        <div class="section-heading">外观 <span id="appearance-note">新建图形</span></div>
+        <div class="color-row"><span>描边</span><input id="stroke-color" type="color" value="#252b37" aria-label="描边颜色"><input id="stroke-text" type="text" value="#252b37" aria-label="描边值" spellcheck="false"><button id="no-stroke" class="small-button" title="无描边" aria-label="无描边">∅</button></div>
+        <div class="color-row"><span>填充</span><input id="fill-color" type="color" value="#ffffff" aria-label="填充颜色"><input id="fill-text" type="text" value="none" aria-label="填充值" spellcheck="false"><button id="no-fill" class="small-button" title="无填充" aria-label="无填充">∅</button></div>
+        <p id="fill-scope-note" class="property-note" hidden></p>
+        <div class="field-pair"><label>线宽 <div class="number-field"><input id="stroke-width" type="number" min="0" max="200" step="0.5" value="1.5"><span>px</span></div></label><label>不透明度 <div class="number-field"><input id="opacity" type="number" min="0" max="100" step="5" value="100"><span>%</span></div></label></div>
+        <div class="field-pair"><label>线型<select id="dash"><option value="">实线</option><option value="8 4">虚线</option><option value="2 4">点线</option><option value="12 4 2 4">点划线</option></select></label><label>端点<select id="linecap"><option value="round">圆形</option><option value="butt">平直</option><option value="square">方形</option></select></label></div>
+        <div id="text-fields" hidden><label class="full-field">文字内容<input id="text-content" type="text"></label><label class="full-field">字号<input id="font-size" type="number" min="1" max="500" value="24"></label></div>
+      </section>
+      <section>
+        <div class="section-heading">位置与尺寸 <button id="rotate-btn" class="text-button" title="顺时针旋转 90°">旋转 90°</button></div>
+        <div class="field-pair"><label>X<input id="pos-x" type="number" step="1" disabled></label><label>Y<input id="pos-y" type="number" step="1" disabled></label></div>
+        <div class="field-pair"><label>W<input id="size-w" type="number" min="0.01" step="1" disabled></label><label>H<input id="size-h" type="number" min="0.01" step="1" disabled></label></div>
+      </section>
+      <section>
+        <div class="section-heading">画布</div>
+        <div class="field-pair"><label>宽度<input id="doc-width" type="number" min="1" max="100000"></label><label>高度<input id="doc-height" type="number" min="1" max="100000"></label></div>
+        <label class="full-field">背景<select id="background"><option value="transparent">透明</option><option value="#ffffff">白色</option><option value="#f3f4f6">浅灰</option></select></label>
+        <label class="full-field">网格间距<div class="number-field"><input id="grid-size" type="number" min="1" max="200" value="10"><span>px</span></div></label>
+      </section>
+    </aside>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="file-input" type="file" accept=".svg,.json,.ftgsvg" hidden>
+  <dialog id="help-dialog">
+    <div class="dialog-heading"><div><span class="eyebrow">FOR THE GOLD / QUICK GUIDE</span><h2>把线条变成可编辑的局部。</h2></div><button data-close-dialog="help-dialog" class="icon-button" aria-label="关闭说明">×</button></div>
+    <div class="guide-demo"><svg viewBox="0 0 440 140"><g fill="none" stroke="#a3aab8" stroke-width="2"><path d="M25 25h140v90H25zM75 5h40v130M265 25h140v90H265zM315 5v20m40-20v20M315 115v20m40-20v20"/></g><path d="M75 25h40" fill="none" stroke="#0b9870" stroke-width="5"/><circle cx="75" cy="25" r="4" fill="white" stroke="#0b9870" stroke-width="2"/><circle cx="115" cy="25" r="4" fill="white" stroke="#0b9870" stroke-width="2"/><text x="205" y="77" text-anchor="middle" fill="#607080" font-size="14">Delete</text><text x="95" y="155" fill="#607080">选中局部</text></svg></div>
+    <div class="guide-grid"><div><strong><kbd>A</kbd> 局部选择</strong><p>悬停高亮交点之间的一小段线条，单击选择。按 Shift 可多选，也可以拖出框选区域。</p></div><div><strong><kbd>Delete</kbd> 打通空间</strong><p>只移除选中的边界。重叠边界会同时选中；填充外观会保留，曲线仍然是可编辑曲线。</p></div><div><strong><kbd>E</kbd> 局部橡皮擦</strong><p>点击直接擦除一段线条。支持直线、曲线以及同一路径内的交点，随时 Ctrl+Z 撤销。</p></div><div><strong><kbd>N</kbd> 节点编辑</strong><p>选中路径后拖动端点或贝塞尔控制柄。对象模式支持移动、缩放、旋转和多选。</p></div></div>
+    <div class="shortcut-grid"><span>撤销 / 重做<b>Ctrl+Z / Ctrl+Shift+Z</b></span><span>保存项目 / 导出 SVG<b>Ctrl+S / Ctrl+Shift+S</b></span><span>平移 / 缩放<b>空格拖动 / 滚轮</b></span><span>适合内容 / 适合画布<b>F / Shift+F</b></span><span>完成折线 / 取消<b>Enter / Escape</b></span><span>复制 / 粘贴 / 全选<b>Ctrl+C / Ctrl+V / Ctrl+A</b></span></div>
+    <p class="guide-footnote">文件在本机处理。导出 SVG 不包含辅助网格、选择框和交点标记。此编辑器专注于矢量绘图，不包含 Mathcha 的公式排版功能。</p>
+    <button data-close-dialog="help-dialog" class="primary guide-start">开始编辑</button>
+  </dialog>
+  <dialog id="new-dialog"><div class="dialog-heading"><h2>新建画布</h2><button data-close-dialog="new-dialog" class="icon-button" aria-label="取消新建">×</button></div><p class="muted">当前内容已在浏览器自动保存。建议先保存项目文件。</p><div class="field-pair"><label>宽度<input id="new-width" type="number" value="1000" min="1" max="100000"></label><label>高度<input id="new-height" type="number" value="800" min="1" max="100000"></label></div><button id="confirm-new" class="primary guide-start">创建画布</button></dialog>
+  <dialog id="text-dialog"><div class="dialog-heading"><h2>添加文字</h2><button data-close-dialog="text-dialog" class="icon-button" aria-label="取消文字">×</button></div><label class="full-field">文字内容<input id="new-text" type="text" placeholder="输入文字" autocomplete="off"></label><button id="confirm-text" class="primary guide-start">添加到画布</button></dialog>
+  <script type="module" src="./src/editor.js"></script>
+</body>
+</html>

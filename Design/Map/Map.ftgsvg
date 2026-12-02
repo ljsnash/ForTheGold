@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "name": "Map.svg",
+  "width": 702,
+  "height": 1723,
+  "background": "transparent",
+  "defs": "<pattern id=\".6355340900485156\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" style=\"fill: none; stroke: none; stroke-width: 1px; fill-opacity: 1; stroke-opacity: 1; stop-color: rgb(0, 0, 0); stop-opacity: 1;\"><path d=\"M 10 0 L 0 0 0 10\" fill=\"none\" stroke=\"lightgray\" stroke-width=\"0.5\" style=\"fill: none; stroke: rgb(211, 211, 211); stroke-width: 0.5px; fill-opacity: 1; stroke-opacity: 1; stop-color: rgb(0, 0, 0); stop-opacity: 1;\"></path></pattern>",
+  "items": [
+    {
+      "id": "sbd3ebf8cbd89",
+      "type": "path",
+      "name": "路径 1",
+      "paths": [
+        {
+          "start": {
+            "x": 390,
+            "y": 700
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 390,
+                "y": 700
+              },
+              "p1": {
+                "x": 670,
+                "y": 700
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 670,
+                "y": 700
+              },
+              "p1": {
+                "x": 670,
+                "y": 970
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 670,
+                "y": 970
+              },
+              "p1": {
+                "x": 370,
+                "y": 970
+              }
+            }
+          ],
+          "closed": false
+        },
+        {
+          "start": {
+            "x": 320,
+            "y": 970
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 320,
+                "y": 970
+              },
+              "p1": {
+                "x": 20,
+                "y": 970
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 20,
+                "y": 970
+              },
+              "p1": {
+                "x": 20,
+                "y": 700
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 20,
+                "y": 700
+              },
+              "p1": {
+                "x": 300.00000000000006,
+                "y": 700
+              }
+            }
+          ],
+          "closed": false
+        },
+        {
+          "start": {
+            "x": 325,
+            "y": 700
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 325,
+                "y": 700
+              },
+              "p1": {
+                "x": 365,
+                "y": 700
+              }
+            }
+          ],
+          "closed": false
+        }
+      ],
+      "style": {
+        "stroke": "rgb(0, 0, 0)",
+        "fill": "none",
+        "strokeWidth": 1,
+        "linecap": "butt",
+        "linejoin": "miter",
+        "opacity": 1,
+        "strokeOpacity": 1,
+        "fillOpacity": 1,
+        "dash": "",
+        "fillRule": "nonzero",
+        "vectorEffect": ""
+      },
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "sb704f4d8fc9e",
+      "type": "path",
+      "name": "路径 2",
+      "paths": [
+        {
+          "start": {
+            "x": 370,
+            "y": 970
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 370,
+                "y": 970
+              },
+              "p1": {
+                "x": 370,
+                "y": 1170
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 370,
+                "y": 1170
+              },
+              "p1": {
+                "x": 320,
+                "y": 1170
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 320,
+                "y": 1170
+              },
+              "p1": {
+                "x": 320,
+                "y": 970
+              }
+            }
+          ],
+          "closed": false
+        }
+      ],
+      "style": {
+        "stroke": "rgb(0, 0, 0)",
+        "fill": "none",
+        "strokeWidth": 1,
+        "linecap": "butt",
+        "linejoin": "miter",
+        "opacity": 1,
+        "strokeOpacity": 1,
+        "fillOpacity": 1,
+        "dash": "",
+        "fillRule": "nonzero",
+        "vectorEffect": ""
+      },
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s50f45c8fcc39",
+      "type": "path",
+      "name": "路径 3",
+      "paths": [
+        {
+          "start": {
+            "x": 300,
+            "y": 700
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 300,
+                "y": 700
+              },
+              "p1": {
+                "x": 300,
+                "y": 695
+              }
+            }
+          ],
+          "closed": false
+        },
+        {
+          "start": {
+            "x": 325,
+            "y": 695
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 325,
+                "y": 695
+              },
+              "p1": {
+                "x": 325,
+                "y": 700
+              }
+            }
+          ],
+          "closed": false
+        }
+      ],
+      "style": {
+        "stroke": "rgb(0, 0, 0)",
+        "fill": "none",
+        "strokeWidth": 1,
+        "linecap": "butt",
+        "linejoin": "miter",
+        "opacity": 1,
+        "strokeOpacity": 1,
+        "fillOpacity": 1,
+        "dash": "",
+        "fillRule": "nonzero",
+        "vectorEffect": ""
+      },
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "sc0e1bb3e46f3",
+      "type": "path",
+      "name": "路径 4",
+      "paths": [
+        {
+          "start": {
+            "x": 365,
+            "y": 700
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 365,
+                "y": 700
+              },
+              "p1": {
+                "x": 365,
+                "y": 695
+              }
+            }
+          ],
+          "closed": false
+        },
+        {
+          "start": {
+            "x": 390,
+            "y": 695
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 390,
+                "y": 695
+              },
+              "p1": {
+                "x": 390,
+                "y": 700
+              }
+            }
+          ],
+          "closed": false
+        }
+      ],
+      "style": {
+        "stroke": "rgb(0, 0, 0)",
+        "fill": "none",
+        "strokeWidth": 1,
+        "linecap": "butt",
+        "linejoin": "miter",
+        "opacity": 1,
+        "strokeOpacity": 1,
+        "fillOpacity": 1,
+        "dash": "",
+        "fillRule": "nonzero",
+        "vectorEffect": ""
+      },
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s54f7579c95da",
+      "type": "path",
+      "name": "路径 5",
+      "paths": [
+        {
+          "start": {
+            "x": 365,
+            "y": 695
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 365,
+                "y": 695
+              },
+              "p1": {
+                "x": 325,
+                "y": 695
+              }
+            }
+          ],
+          "closed": false
+        },
+        {
+          "start": {
+            "x": 300,
+            "y": 695
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 300,
+                "y": 695
+              },
+              "p1": {
+                "x": 210,
+                "y": 695
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 210,
+                "y": 695
+              },
+              "p1": {
+                "x": 210,
+                "y": 425
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 210,
+                "y": 425
+              },
+              "p1": {
+                "x": 310,
+                "y": 425
+              }
+            }
+          ],
+          "closed": false
+        },
+        {
+          "start": {
+            "x": 380,
+            "y": 425
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 380,
+                "y": 425
+              },
+              "p1": {
+                "x": 480,
+                "y": 425
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 480,
+                "y": 425
+              },
+              "p1": {
+                "x": 480,
+                "y": 695
+              }
+            },
+            {
+              "kind": "L",
+              "p0": {
+                "x": 480,
+                "y": 695
+              },
+              "p1": {
+                "x": 390.00000000000006,
+                "y": 695
+              }
+            }
+          ],
+          "closed": false
+        }
+      ],
+      "style": {
+        "stroke": "rgb(0, 0, 0)",
+        "fill": "none",
+        "strokeWidth": 1,
+        "linecap": "butt",
+        "linejoin": "miter",
+        "opacity": 1,
+        "strokeOpacity": 1,
+        "fillOpacity": 1,
+        "dash": "",
+        "fillRule": "nonzero",
+        "vectorEffect": ""
+      },
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s1bcd5aae3a71",
+      "type": "path",
+      "name": "路径 6",
+      "paths": [
+        {
+          "start": {
+            "x": 310,
+            "y": 237.9423003112998
+          },
+          "segments": [
+            {
+              "kind": "C",
+              "p0": {
+                "x": 310,
+                "y": 237.9423003112998
+              },
+              "c1": {
+                "x": 277.6789847554887,
+                "y": 224.28862780728468
+              },
+              "c2": {
+                "x": 255,
+                "y": 192.29554294802935
+              },
+              "p1": {
+                "x": 255,
+                "y": 155
+              }
+            },
+            {
+              "kind": "C",
+              "p0": {
+                "x": 255,
+                "y": 155
+              },
+              "c1": {
+                "x": 255,
+                "y": 105.29
+              },
+              "c2": {
+                "x": 295.29,
+                "y": 65
+              },
+              "p1": {
+                "x": 345,
+                "y": 65
+              }
+            },
+            {
+              "kind": "C",
+              "p0": {
+                "x": 345,
+                "y": 65
+              },
+              "c1": {
+                "x": 394.71,
+                "y": 65
+              },
+              "c2": {
+                "x": 435,
+                "y": 105.29
+              },
+              "p1": {
+                "x": 435,
+                "y": 155
+              }
+            },
+            {
+              "kind": "C",
+              "p0": {
+                "x": 435,
+                "y": 155
+              },
+              "c1": {
+                "x": 435,
+                "y": 192.29554294802935
+              },
+              "c2": {
+                "x": 412.3210152445113,
+                "y": 224.28862780728468
+              },
+              "p1": {
+                "x": 380.00000000000006,
+                "y": 237.9423003112998
+              }
+            }
+          ],
+          "closed": false
+        }
+      ],
+      "style": {
+        "stroke": "rgb(0, 0, 0)",
+        "fill": "none",
+        "strokeWidth": 1,
+        "linecap": "butt",
+        "linejoin": "miter",
+        "opacity": 1,
+        "strokeOpacity": 1,
+        "fillOpacity": 1,
+        "dash": "",
+        "fillRule": "nonzero",
+        "vectorEffect": ""
+      },
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "sedb7ea38e491",
+      "type": "path",
+      "name": "路径 7",
+      "paths": [
+        {
+          "start": {
+            "x": 380,
+            "y": 237.9423003112998
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 380,
+                "y": 237.9423003112998
+              },
+              "p1": {
+                "x": 380,
+                "y": 425
+              }
+            }
+          ],
+          "closed": false
+        },
+        {
+          "start": {
+            "x": 310,
+            "y": 425
+          },
+          "segments": [
+            {
+              "kind": "L",
+              "p0": {
+                "x": 310,
+                "y": 425
+              },
+              "p1": {
+                "x": 310,
+                "y": 237.94230031129982
+              }
+            }
+          ],
+          "closed": false
+        }
+      ],
+      "style": {
+        "stroke": "rgb(0, 0, 0)",
+        "fill": "none",
+        "strokeWidth": 1,
+        "linecap": "butt",
+        "linejoin": "miter",
+        "opacity": 1,
+        "strokeOpacity": 1,
+        "fillOpacity": 1,
+        "dash": "",
+        "fillRule": "nonzero",
+        "vectorEffect": ""
+      },
+      "locked": false,
+      "hidden": false
+    }
+  ]
+}

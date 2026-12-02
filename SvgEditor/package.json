@@ -1,0 +1,13 @@
+{
+  "name": "forthegold-svg-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local SVG editor with intersection-aware partial stroke selection.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node build-standalone.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
