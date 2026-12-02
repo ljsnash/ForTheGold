@@ -33,17 +33,17 @@ git -c "core.quotepath=false" checkout -b "%remotehead:origin/=%" --track "%remo
 if errorlevel 1 goto failed
 :success
 echo.
-echo 拉取更新完成。
-goto end
+powershell.exe -NoProfile -OutputFormat Text -EncodedCommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AE8AdQB0AHAAdQB0AEUAbgBjAG8AZABpAG4AZwAgAD0AIABbAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwBdADoAOgBuAGUAdwAoACkAOwAgAFsAQwBvAG4AcwBvAGwAZQBdADoAOgBXAHIAaQB0AGUATABpAG4AZQAoACcAyWLWU/RmsGWMWxBiAjAnACkA
+goto finish
 :failed
 echo.
-echo 拉取失败，请查看上方 Git 错误信息。
-goto end
+powershell.exe -NoProfile -OutputFormat Text -EncodedCommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AE8AdQB0AHAAdQB0AEUAbgBjAG8AZABpAG4AZwAgAD0AIABbAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwBdADoAOgBuAGUAdwAoACkAOwAgAFsAQwBvAG4AcwBvAGwAZQBdADoAOgBXAHIAaQB0AGUATABpAG4AZQAoACcAyWLWUzFZJY0M//eL5WcLdwpOuWUgAEcAaQB0ACAAGZXvi+FPb2ACMCcAKQA=
+goto finish
 :dirty
-echo 检测到本地修改，本次尚未拉取。
+powershell.exe -NoProfile -OutputFormat Text -EncodedCommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AE8AdQB0AHAAdQB0AEUAbgBjAG8AZABpAG4AZwAgAD0AIABbAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwBdADoAOgBuAGUAdwAoACkAOwAgAFsAQwBvAG4AcwBvAGwAZQBdADoAOgBXAHIAaQB0AGUATABpAG4AZQAoACcAwGhLbTBSLGcwV+5POWUM/yxnIWsaXCpnyWLWUwIwJwApAA==
 git -c "core.quotepath=false" status --short --untracked-files=all
-echo 请先运行 提交并推送.cmd 保存修改，然后重新运行本脚本。
-goto end
-:end
+powershell.exe -NoProfile -OutputFormat Text -EncodedCommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AE8AdQB0AHAAdQB0AEUAbgBjAG8AZABpAG4AZwAgAD0AIABbAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwBdADoAOgBuAGUAdwAoACkAOwAgAFsAQwBvAG4AcwBvAGwAZQBdADoAOgBXAHIAaQB0AGUATABpAG4AZQAoACcA94tIUdCPTIggANBjpE52XqhjAZAuAGMAbQBkACAA3U9YW+5POWUM/zZxDlTNkbBl0I9MiCxnGoEsZwIwJwApAA==
+goto finish
+:finish
 pause
 endlocal
