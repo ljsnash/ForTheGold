@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "{EDF5A816-46EE-B612-5A8D-3FAE564C0F87}",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "ForTheGold",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ModelingToolsEditorMode",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		}
+	]
+}

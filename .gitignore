@@ -1,0 +1,19 @@
+# Unreal Engine generated files and local editor state
+/UnrealProjects/Binaries/
+/UnrealProjects/DerivedDataCache/
+/UnrealProjects/Intermediate/
+/UnrealProjects/Saved/
+/UnrealProjects/Plugins/**/Intermediate/
+/UnrealProjects/Plugins/**/DerivedDataCache/
+/UnrealProjects/Plugins/**/Saved/
+
+# Generated IDE projects and per-user settings
+/UnrealProjects/.vs/
+/UnrealProjects/.idea/
+/UnrealProjects/*.sln
+/UnrealProjects/*.slnx
+/UnrealProjects/*.xcodeproj/
+/UnrealProjects/*.xcworkspace/
+/UnrealProjects/Makefile
+/UnrealProjects/CMakeLists.txt
+/UnrealProjects/**/*.vcxproj.user
