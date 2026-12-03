@@ -1,0 +1,11 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "GLB Integrity",
+  "Description": "Check local GLB resources against the committed SHA-256 manifest or generate a new baseline.",
+  "Category": "Project Tools",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [{ "Name": "GLBIntegrity", "Type": "Editor", "LoadingPhase": "PostEngineInit", "PlatformAllowList": ["Win64"] }]
+}

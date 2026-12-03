@@ -1,4 +1,6 @@
 # Unreal Engine generated files and local editor state
+/GLB/
+/UnrealProjects/Plugins/**/Binaries/
 /UnrealProjects/Binaries/
 /UnrealProjects/DerivedDataCache/
 /UnrealProjects/Intermediate/
